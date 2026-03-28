@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | NK Realty Consultants</title>
+  <link rel="icon" type="image/png" href="watermark-logo.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="watermark-logo.png" sizes="16x16">
+
+  <!-- Apple touch icon for iOS devices -->
+  <link rel="apple-touch-icon" href="watermark-logo.png" sizes="180x180">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <style>
+    :root {
+      --rose: #b76e79;
+      --rose-dark: #8f4f59;
+      --rose-light: #d4959f;
+      --rose-pale: #f5e8ea;
+      --charcoal: #0e0e1a;
+      --charcoal-2: #1a1a2e;
+      --warm-white: #faf8f6;
+      --sand: #e8e0d5;
+      --sand-dark: #c8bfb3;
+      --text-muted: #7a7a8a;
+      --gold: #c9a84c;
+      --px: clamp(20px, 5vw, 60px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    @media (hover: none) {
+      body {
+        cursor: auto;
+      }
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ══ CURSOR ══ */
+    #cursor,
+    #cursor-ring {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    #cursor {
+      width: 11px;
+      height: 11px;
+      background: var(--rose);
+      transition: width .3s, height .3s, background .3s;
+    }
+
+    #cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--rose);
+      opacity: .65;
+      transition: width .3s, height .3s;
+      z-index: 9998;
+    }
+
+    body:has(a:hover) #cursor,
+    body:has(button:hover) #cursor {
+      width: 18px;
+      height: 18px;
+      background: var(--rose-dark);
+    }
+
+    body:has(a:hover) #cursor-ring,
+    body:has(button:hover) #cursor-ring {
+      width: 52px;
+      height: 52px;
+      opacity: .35;
+    }
+
+    @media (max-width:1024px) {
+
+      #cursor,
+      #cursor-ring {
+        display: none;
+      }
+
+      body {
+        cursor: auto;
+      }
+    }
+
+    /* ══ NAVBAR ══ */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 500;
+      transition: background .4s, box-shadow .4s;
+    }
+
+    header.scrolled {
+      background: rgba(250, 248, 246, .96);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 var(--sand);
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
+      padding: 0 var(--px);
+    }
+
+    .logo-img-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 44px;
+      width: auto;
+      /* filter: brightness(0) invert(1); */
+      /* transition: filter .4s; */
+    }
+
+    header.scrolled .logo-img {
+      filter: none;
+    }
+
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    header.scrolled .logo-text {
+      color: var(--rose);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .desktop-nav a {
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: white;
+      text-decoration: none;
+      transition: color .25s;
+      position: relative;
+    }
+
+    .desktop-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--rose);
+      transition: width .3s;
+    }
+
+    .desktop-nav a:hover::after,
+    .desktop-nav a.active::after {
+      width: 100%;
+    }
+
+    header.scrolled .desktop-nav a {
+      color: black;
+    }
+
+    /* .desktop-nav a:hover,
+    .desktop-nav a.active {
+      color: var(--rose);
+    }
+
+    header.scrolled .desktop-nav a:hover,
+    header.scrolled .desktop-nav a.active {
+      color: var(--rose);
+    } */
+
+    .nav-cta {
+      padding: 9px 22px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, .5);
+      color: white;
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: transparent;
+      cursor: pointer;
+      transition: all .3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-cta:hover {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: white;
+    }
+
+    header.scrolled .nav-cta {
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    header.scrolled .nav-cta:hover {
+      background: var(--rose);
+      color: white;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: white;
+      border-radius: 2px;
+      transition: all .3s;
+      display: block;
+    }
+
+    header.scrolled .hamburger span {
+      background: var(--charcoal);
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      position: fixed;
+      top: 76px;
+      left: 0;
+      width: 100%;
+      background: rgba(250, 248, 246, .98);
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      padding: 0 var(--px);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .45s ease, padding .45s;
+      border-bottom: 1px solid transparent;
+      z-index: 499;
+    }
+
+    .mobile-nav.open {
+      max-height: 400px;
+      padding: 24px var(--px) 32px;
+      border-bottom-color: var(--sand);
+    }
+
+    .mobile-nav a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      text-decoration: none;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: color .2s;
+    }
+
+    .mobile-nav a:hover {
+      color: var(--rose);
+    }
+
+    .mobile-nav a:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-nav .mob-cta {
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 10px;
+      background: var(--rose);
+      color: white;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      transition: background .2s;
+    }
+
+    .mobile-nav .mob-cta:hover {
+      background: var(--rose-dark);
+      border-bottom: none;
+    }
+
+    @media (max-width:1024px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* ══ SHARED ══ */
+    .section-inner {
+      max-width: 1400px;
+      margin: auto;
+      padding: 0 var(--px);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 16px;
+    }
+
+    .section-eyebrow .dot {
+      width: 5px;
+      height: 5px;
+      background: var(--rose);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3.2vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--charcoal);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: clamp(10px, 1.5vh, 14px) clamp(20px, 2.5vw, 30px);
+      border-radius: 50px;
+      background: var(--rose);
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s, transform .2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, .16) 50%, transparent 100%);
+      transform: translateX(-100%) skewX(-20deg);
+      transition: transform .5s;
+    }
+
+    .btn-primary:hover::before {
+      transform: translateX(200%) skewX(-20deg);
+    }
+
+    .btn-primary:hover {
+      background: var(--rose-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: clamp(9px, 1.4vh, 13px) clamp(20px, 2.5vw, 30px);
+      border-radius: 50px;
+      border: 1.5px solid var(--rose);
+      color: var(--rose);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      font-weight: 500;
+      text-decoration: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all .3s;
+    }
+
+    .btn-outline:hover {
+      background: var(--rose);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* ══ PAGE HERO (inner pages) ══ */
+    .page-hero {
+      position: relative;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      background: url('https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?w=1800&q=90') center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(14, 14, 26, .78) 0%, rgba(14, 14, 26, .4) 60%, rgba(183, 110, 121, .2) 100%);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 120px var(--px) 80px;
+      max-width: 1400px;
+      margin: auto;
+      width: 100%;
+    }
+
+    .page-hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--rose-light);
+      margin-bottom: 18px;
+    }
+
+    .page-hero-eyebrow .line {
+      width: 36px;
+      height: 1px;
+      background: var(--rose-light);
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      font-weight: 300;
+      color: white;
+      line-height: 1.1;
+    }
+
+    .page-hero h1 em {
+      font-style: italic;
+      color: var(--rose-light);
+    }
+
+    .page-hero p {
+      font-size: clamp(.88rem, 1.2vw, 1rem);
+      color: rgba(255, 255, 255, .62);
+      max-width: 460px;
+      line-height: 1.7;
+      margin-top: 16px;
+    }
+
+    /* ══ ABOUT CONTENT ══ */
+    .about-intro {
+      padding: clamp(60px, 10vw, 100px) 0;
+    }
+
+    .about-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 7vw, 100px);
+      align-items: center;
+    }
+
+    .about-img-stack {
+      position: relative;
+      height: clamp(340px, 50vw, 560px);
+    }
+
+    .about-img-main {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 76%;
+      height: 78%;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .about-img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-img-accent {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 54%;
+      height: 48%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 4px solid var(--warm-white);
+    }
+
+    .about-img-accent img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-badge {
+      position: absolute;
+      top: 48%;
+      left: 62%;
+      transform: translate(-50%, -50%);
+      background: var(--rose);
+      border-radius: 12px;
+      padding: 18px 22px;
+      text-align: center;
+      box-shadow: 0 18px 48px rgba(183, 110, 121, .4);
+    }
+
+    .about-badge .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: white;
+      line-height: 1;
+    }
+
+    .about-badge .lbl {
+      font-size: .65rem;
+      color: rgba(255, 255, 255, .8);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .about-text h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .about-text h2 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .about-text p {
+      font-size: .9rem;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    /* ══ VALUES ══ */
+    .values-section {
+      padding: clamp(60px, 10vw, 100px) 0;
+      background: var(--charcoal);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: clamp(40px, 5vw, 64px);
+    }
+
+    .value-card {
+      padding: clamp(28px, 3vw, 40px) clamp(22px, 2.5vw, 34px);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(255, 255, 255, .04);
+      transition: border-color .3s, background .3s;
+    }
+
+    .value-card:hover {
+      border-color: rgba(183, 110, 121, .4);
+      background: rgba(183, 110, 121, .06);
+    }
+
+    .value-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(183, 110, 121, .15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--rose);
+      margin-bottom: 18px;
+    }
+
+    .value-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .value-desc {
+      font-size: .85rem;
+      color: rgba(255, 255, 255, .45);
+      line-height: 1.7;
+    }
+
+    /* ══ MILESTONES ══ */
+    .milestones-section {
+      padding: clamp(60px, 10vw, 100px) 0;
+      background: white;
+    }
+
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: clamp(40px, 5vw, 64px);
+    }
+
+    .milestone-item {
+      padding: clamp(24px, 4vw, 44px) clamp(16px, 2.5vw, 36px);
+      border-right: 1px solid var(--sand);
+      text-align: center;
+    }
+
+    .milestone-item:last-child {
+      border-right: none;
+    }
+
+    .milestone-icon {
+      font-size: 1.4rem;
+      color: var(--rose);
+      margin-bottom: 14px;
+    }
+
+    .milestone-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1;
+    }
+
+    .milestone-num sup {
+      font-size: 1.2rem;
+      vertical-align: top;
+      margin-top: 6px;
+      display: inline-block;
+    }
+
+    .milestone-label {
+      font-size: .8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* ══ TEAM ══ */
+    .team-section {
+      padding: clamp(60px, 10vw, 100px) 0;
+    }
+
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(40px, 7vw, 80px);
+      align-items: center;
+    }
+
+    .founder-img-wrap {
+      position: relative;
+    }
+
+    .founder-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: -20px;
+      bottom: -20px;
+      border-radius: 18px;
+      background: var(--rose-pale);
+      z-index: 0;
+    }
+
+    .founder-img {
+      position: relative;
+      z-index: 1;
+      border-radius: 18px;
+      overflow: hidden;
+      height: clamp(360px, 50vw, 520px);
+    }
+
+    .founder-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .founder-cert {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      z-index: 2;
+      background: var(--charcoal-2);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 14px 36px rgba(14, 14, 26, .25);
+    }
+
+    .founder-cert .cert-label {
+      font-size: .62rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .5);
+      margin-bottom: 3px;
+    }
+
+    .founder-cert .cert-value {
+      font-size: .78rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .founder-eyebrow {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 10px;
+    }
+
+    .founder-name {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.1;
+      margin-bottom: 6px;
+
+    }
+
+    .founder-name em {
+      font-style: italic;
+    }
+
+    .founder-title-text {
+      font-size: .92rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-weight: bolder;
+
+    }
+
+    .founder-bio {
+      font-size: .9rem;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 30px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--warm-white);
+      border: 1px solid var(--sand);
+      font-size: .86rem;
+      text-decoration: none;
+      color: var(--charcoal);
+      transition: border-color .2s, background .2s;
+    }
+
+    .contact-item:hover {
+      border-color: var(--rose);
+      background: var(--rose-pale);
+    }
+
+    .contact-item i {
+      color: var(--rose);
+      width: 15px;
+      text-align: center;
+    }
+
+    .founder-socials {
+      display: flex;
+      gap: 9px;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--sand);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .82rem;
+      color: var(--charcoal);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--rose);
+      background: var(--rose);
+      color: white;
+    }
+
+    /* ══ CTA BANNER ══ */
+    .cta-section {
+      padding: clamp(60px, 10vw, 100px) 0;
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80') center/cover;
+      opacity: .1;
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 660px;
+      margin: auto;
+      padding: 0 var(--px);
+    }
+
+    .cta-inner h2 {
+      font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+      font-weight: 400;
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .cta-inner h2 em {
+      font-style: italic;
+      color: var(--rose-light);
+    }
+
+    .cta-inner p {
+      font-size: .92rem;
+      color: rgba(255, 255, 255, .52);
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: clamp(9px, 1.4vh, 13px) clamp(20px, 2.5vw, 30px);
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, .4);
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      font-weight: 500;
+      text-decoration: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all .3s;
+      white-space: nowrap;
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+      transform: translateY(-2px);
+    }
+
+    /* ══ FOOTER ══ */
+    footer {
+      background: var(--charcoal);
+      padding: clamp(50px, 7vw, 80px) 0 0;
+    }
+
+    .footer-grid {
+      max-width: 1400px;
+      margin: auto;
+      padding: 0 var(--px) clamp(40px, 5vw, 60px);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: clamp(28px, 5vw, 60px);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .footer-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .footer-logo-img {
+      height: 38px;
+      width: auto;
+      filter: brightness(0) invert(1);
+      opacity: .85;
+    }
+
+    .footer-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: white;
+      display: none;
+    }
+
+    .footer-about {
+      font-size: .84rem;
+      color: rgba(255, 255, 255, .38);
+      line-height: 1.75;
+      margin-bottom: 26px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 8px;
+    }
+
+    .fsocial {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .14);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .45);
+      font-size: .78rem;
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .fsocial:hover {
+      border-color: var(--rose);
+      background: var(--rose);
+      color: white;
+    }
+
+    .footer-col h4 {
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .36);
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-links a {
+      font-size: .86rem;
+      color: rgba(255, 255, 255, .5);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--rose);
+    }
+
+    .footer-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .fcontact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: .82rem;
+      color: rgba(255, 255, 255, .46);
+    }
+
+    .fcontact-item i {
+      color: var(--rose);
+      margin-top: 2px;
+      font-size: .76rem;
+      width: 13px;
+      flex-shrink: 0;
+    }
+
+    .fcontact-item a {
+      color: rgba(255, 255, 255, .5);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .fcontact-item a:hover {
+      color: var(--rose);
+    }
+
+    .footer-bottom {
+      max-width: 1400px;
+      margin: auto;
+      padding: clamp(16px, 2.5vw, 24px) var(--px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-bottom p {
+      font-size: .78rem;
+      color: rgba(255, 255, 255, .25);
+    }
+
+    .footer-rera {
+      font-size: .73rem;
+      color: rgba(255, 255, 255, .22);
+    }
+
+    /* ══ INQUIRY MODAL ══ */
+    #inquiry-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(14, 14, 26, .7);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #inquiry-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    #inquiry-modal {
+      background: white;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: clamp(28px, 5vw, 44px) clamp(24px, 4vw, 40px);
+      position: relative;
+      transform: translateY(32px) scale(.96);
+    }
+
+    #inquiry-overlay.open #inquiry-modal {
+      transform: none;
+    }
+
+    .inq-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--warm-white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--charcoal);
+      transition: background .2s, transform .2s;
+    }
+
+    .inq-close:hover {
+      background: var(--rose);
+      color: white;
+      transform: rotate(90deg);
+    }
+
+    .inq-eyebrow {
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 6px;
+    }
+
+    .inq-title {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 24px;
+    }
+
+    .inq-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .inq-input {
+      border: 1.5px solid var(--sand);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+    }
+
+    .inq-input:focus {
+      border-color: var(--rose);
+    }
+
+    .inq-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .inq-textarea {
+      resize: none;
+      min-height: 90px;
+    }
+
+    .inq-submit {
+      padding: 12px;
+      border-radius: 9px;
+      background: var(--rose);
+      color: white;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .inq-submit:hover {
+      background: var(--rose-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ══ REVEAL ══ */
+    .r-up {
+      opacity: 0;
+      transform: translateY(48px);
+    }
+
+    .r-left {
+      opacity: 0;
+      transform: translateX(-36px);
+    }
+
+    .r-right {
+      opacity: 0;
+      transform: translateX(36px);
+    }
+
+    .r-scale {
+      opacity: 0;
+      transform: scale(.92);
+    }
+
+    @media (max-width:1024px) {
+
+      .about-intro-grid,
+      .founder-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .milestones-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .milestone-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .milestone-item:nth-child(3) {
+        border-top: 1px solid var(--sand);
+      }
+
+      .milestone-item:nth-child(4) {
+        border-top: 1px solid var(--sand);
+        border-right: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .about-img-stack {
+        height: 380px;
+      }
+
+      .founder-img-wrap::before {
+        right: -12px;
+        bottom: -12px;
+      }
+    }
+
+    @media (max-width:640px) {
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .milestones-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .milestone-item {
+        border-right: none !important;
+        border-top: none !important;
+      }
+
+      .milestone-item:nth-child(odd) {
+        border-right: 1px solid var(--sand) !important;
+      }
+
+      .milestone-item:nth-child(3),
+      .milestone-item:nth-child(4) {
+        border-top: 1px solid var(--sand) !important;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .cta-btns {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .about-img-stack {
+        height: 280px;
+      }
+
+      .founder-img-wrap::before {
+        display: none;
+      }
+    }
+
+
+
+    /* ══ PHILOSOPHY SECTION ══ */
+    .philosophy-section {
+      padding: clamp(60px, 10vw, 100px) 0;
+      background: var(--warm-white);
+      text-align: center;
+    }
+
+    /* HEADER */
+    .philo-header {
+      margin-bottom: clamp(30px, 5vw, 50px);
+    }
+
+    .philo-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    /* QUOTE */
+    .philo-quote {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .philo-quote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+      line-height: 1.6;
+      color: var(--charcoal);
+      font-style: italic;
+      position: relative;
+
+    }
+
+    .philo-quote p::before {
+      content: "“";
+      font-size: 4rem;
+      position: absolute;
+      left: -20px;
+      top: -20px;
+      color: var(--rose-light);
+      opacity: 0.3;
+    }
+
+    /* Our Process */
+    .process-section {
+      padding: clamp(60px, 10vw, 120px) 0;
+      background: var(--charcoal);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-top: clamp(40px, 5vw, 64px);
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: rgba(183, 110, 121, .25);
+      z-index: 0;
+    }
+
+    .process-step {
+      padding: 0 clamp(12px, 2vw, 24px);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--charcoal-2);
+      border: 1.5px solid rgba(183, 110, 121, .35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--rose-light);
+      position: relative;
+      z-index: 1;
+      transition: background .3s, border-color .3s;
+    }
+
+    .process-step:hover .step-num {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: white;
+    }
+
+    .step-title {
+      font-size: .95rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: .8rem;
+      color: rgba(255, 255, 255, .42);
+      line-height: 1.65;
+    }
+
+    /* ============================= */
+    /* TABLET (<=1024px) */
+    /* ============================= */
+    @media (max-width: 1024px) {
+      .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+      }
+
+      .process-steps::before {
+        display: none;
+        /* remove horizontal line */
+      }
+
+      .step-num {
+        width: 70px;
+        height: 70px;
+        font-size: 1.4rem;
+      }
+    }
+
+    /* ============================= */
+    /* MOBILE (<=640px) */
+    /* ============================= */
+    @media (max-width: 640px) {
+
+      .process-section {
+        padding: 60px 0;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .process-step {
+        padding: 0 10px;
+      }
+
+      .step-num {
+        width: 60px;
+        height: 60px;
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+      }
+
+      .step-title {
+        font-size: 0.9rem;
+      }
+
+      .step-desc {
+        font-size: 0.78rem;
+        line-height: 1.6;
+      }
+    }
+
+    .vision-section {
+      padding: clamp(60px, 10vw, 120px) 0;
+      background: var(--warm-white);
+    }
+
+    .vm-header {
+      text-align: center;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .vm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      margin-top: clamp(40px, 5vw, 60px);
+    }
+
+    .vm-card {
+      background: white;
+      border: 1px solid var(--sand);
+      border-radius: 16px;
+      padding: clamp(30px, 4vw, 40px);
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vm-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      /* background: linear-gradient(135deg, var(--rose-pale), transparent); */
+      opacity: 0;
+      transition: 0.4s;
+    }
+
+    .vm-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(183, 110, 121, 0.15);
+      border-color: var(--rose-light);
+    }
+
+
+    .vm-card:hover::before {
+      opacity: 1;
+    }
+
+    .vm-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--rose-pale);
+      color: var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin: 0 auto 20px;
+      transition: all 0.3s ease;
+    }
+
+    .vm-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--charcoal);
+    }
+
+    .vm-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .vm-card:hover .vm-icon {
+      background: var(--rose);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 768px) {
+      .vm-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .spec-section {
+      padding: clamp(60px, 10vw, 120px) 0;
+      background: var(--warm-white);
+    }
+
+    /* Header */
+    .spec-header {
+      text-align: center;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Grid */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: clamp(40px, 5vw, 60px);
+    }
+
+    /* Card */
+    .spec-card {
+      padding: clamp(22px, 3vw, 32px);
+      border-radius: 14px;
+      border: 1px solid var(--sand);
+      background: white;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    /* Hover */
+    .spec-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(183, 110, 121, 0.12);
+      border-color: var(--rose-light);
+    }
+
+    /* Top Row (Icon + Title) */
+    .spec-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    /* Icon */
+    .spec-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--rose-pale);
+      color: var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: 0.3s;
+    }
+
+    /* Icon hover effect */
+    .spec-card:hover .spec-icon {
+      background: var(--rose);
+      color: white;
+    }
+
+    /* Title */
+    .spec-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    /* Description */
+    .spec-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+      .spec-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-card {
+        padding: 18px;
+      }
+
+      .spec-title {
+        font-size: 1rem;
+      }
+
+      .spec-desc {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* ========================= */
+    /* WHY SECTION */
+    /* ========================= */
+    .why-section {
+      padding: clamp(60px, 10vw, 120px) 0;
+      background: #0e0e1a;
+    }
+
+    /* GRID */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: center;
+    }
+
+    /* ========================= */
+    /* LEFT IMAGE */
+    /* ========================= */
+    .why-left img {
+      width: 100%;
+      border-radius: 16px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .why-left:hover img {
+      transform: scale(1.03);
+    }
+
+    /* ========================= */
+    /* RIGHT CONTENT */
+    /* ========================= */
+    .why-right {
+      text-align: left;
+      color: white;
+    }
+
+    /* EYEBROW */
+    .why-right .section-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: rgba(212, 149, 159, .8);
+      margin-bottom: 10px;
+    }
+
+    /* TITLE */
+    .why-right .section-title {
+      text-align: left;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.3;
+      font-weight: 500;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    /* Highlight text */
+    .why-right .section-title em {
+      color: var(--rose-light);
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ========================= */
+    /* LIST */
+    /* ========================= */
+    .why-list {
+      margin-top: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ITEM */
+    .why-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    /* ICON */
+    .why-item i {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(183, 110, 121, 0.15);
+      color: var(--rose-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    /* ICON HOVER */
+    .why-item:hover i {
+      background: var(--rose);
+      color: white;
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(183, 110, 121, 0.3);
+    }
+
+    /* TEXT */
+    .why-item h4 {
+      font-size: 1rem;
+      margin-bottom: 5px;
+      color: white;
+      font-weight: 600;
+    }
+
+    .why-item p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.6;
+    }
+
+    /* ========================= */
+    /* RESPONSIVE */
+    /* ========================= */
+    @media (max-width: 1024px) {
+      .why-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .why-right .section-title {
+        font-size: 1.6rem;
+      }
+
+      .why-item {
+        gap: 10px;
+      }
+
+      .why-item i {
+        width: 40px;
+        height: 40px;
+      }
+
+      .why-item h4 {
+        font-size: 0.95rem;
+      }
+
+      .why-item p {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ══ NAVBAR ══ -->
+  <header id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo-img-wrap">
+        <img src="assets/images/watermark-logo.png" alt="NK Realty Logo" class="logo-img">
+        <span class="logo-text">NK Realty</span>
+      </a>
+      <nav class="desktop-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="properties.html">Properties</a>
+        <a href="services.html">Services</a>
+        <a href="knowledge.html">Knowledge Center</a>
+
+        <a href="contact.html">Contact</a>
+        <a href="#" class="nav-cta" id="open-inquiry"><i class="fa-solid fa-paper-plane fa-xs"></i> Enquire</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home <i class="fa-solid fa-chevron-right fa-xs" style="color:var(--text-muted)"></i></a>
+    <a href="about.html">About <i class="fa-solid fa-chevron-right fa-xs" style="color:var(--text-muted)"></i></a>
+    <a href="properties.html">Properties <i class="fa-solid fa-chevron-right fa-xs"
+        style="color:var(--text-muted)"></i></a>
+    <a href="services.html">Services <i class="fa-solid fa-chevron-right fa-xs" style="color:var(--text-muted)"></i></a>
+    <a href="knowledge.html">Knowledge Center <i class="fa-solid fa-chevron-right fa-xs"
+        style="color:var(--text-muted)"></i></a>
+    <a href="contact.html">Contact <i class="fa-solid fa-chevron-right fa-xs" style="color:var(--text-muted)"></i></a>
+
+
+    <a href="#" class="mob-cta" id="open-inquiry-mob"><i class="fa-solid fa-paper-plane fa-xs"></i> &nbsp;Send an
+      Enquiry</a>
+  </div>
+
+  <!-- ══ PAGE HERO ══ -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-hero-eyebrow"><span class="line"></span>Our Story<span class="line"></span></div>
+      <h1 id="ph1">About <em>NK Realty</em></h1>
+      <p id="ph2">Built on integrity, driven by results — a decade of trusted real estate advisory across Mumbai.</p>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT INTRO ══ -->
+  <section class="about-intro">
+    <div class="section-inner">
+      <div class="about-intro-grid">
+        <div class="about-img-stack r-left">
+          <div class="about-img-main"><img src="https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?w=800&q=80"
+              alt="NK Realty Office"></div>
+          <div class="about-img-accent"><img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Property Consultation">
+          </div>
+          <div class="about-badge r-scale">
+            <div class="num">10<span style="font-size:1rem">+</span></div>
+            <div class="lbl">Years of<br>Excellence</div>
+          </div>
+        </div>
+        <div class="about-text r-right">
+          <div class="section-eyebrow"><span class="dot"></span> Who We Are</div>
+          <h2 class="section-title">Mumbai's Most <em>Trusted</em><br>Property Consultants</h2>
+          <p>NK Reality is a modern real estate consultancy founded by Niklesh Kakad, built on the principle that
+            informed decisions
+            create successful investments.</p>
+          <p>We specialize in helping individuals, professionals, and investors navigate the complex real estate market
+            with clarity
+            and confidence.</p>
+          <!-- <p>Our approach is rooted in long-term relationships rather than one-time transactions. Every client
+            engagement begins with listening — understanding your goals, constraints, and aspirations — before crafting
+            a strategy tailored specifically for you.</p> -->
+          <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="properties.html" class="btn-primary"><i class="fa-solid fa-compass fa-xs"></i> Explore
+              Properties</a>
+            <a href="contact.html" class="btn-outline"><i class="fa-solid fa-phone fa-xs"></i> Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- philosphy  -->
+  <section class="philosophy-section">
+    <div class="section-inner">
+
+      <!-- TITLE -->
+      <div class="philo-header r-up">
+        <div class="section-eyebrow">
+          <span class="dot"></span> Our Philosophy
+        </div>
+
+        <h2 class="philo-subtitle">Our Believe</h2>
+      </div>
+
+      <!-- QUOTE -->
+      <div class="philo-quote r-up">
+        <p>
+          👉 “The right property is not the most expensive one—
+          it’s the one that aligns with your financial goals.”
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ VALUES ══ -->
+  <section class="values-section">
+    <div class="section-inner">
+      <div class="r-up" style="text-align:center;max-width:520px;margin:0 auto">
+        <div class="section-eyebrow" style="justify-content:center;color:rgba(212,149,159,.9)"><span class="dot"
+            style="background:var(--rose-light)"></span> Our Values</div>
+        <h2 class="section-title" style="color:white">Principles That <em>Guide</em> Everything We Do</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card r-up">
+          <div class="value-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="value-title">Integrity First</div>
+          <div class="value-desc">We never compromise on transparency. Every piece of advice, every deal, every
+            recommendation is grounded in honesty and your best interest.</div>
+        </div>
+        <div class="value-card r-up">
+          <div class="value-icon"><i class="fa-solid fa-brain"></i></div>
+          <div class="value-title">Market Intelligence</div>
+          <div class="value-desc">Our deep knowledge of Mumbai's micro-markets, pricing trends, and regulatory landscape
+            ensures every decision is backed by data and expertise.</div>
+        </div>
+        <div class="value-card r-up">
+          <div class="value-icon"><i class="fa-solid fa-handshake"></i></div>
+          <div class="value-title">Client-Centric Approach</div>
+          <div class="value-desc">We measure success not by deals closed, but by clients who return — and those who
+            refer us to their families and friends. Your trust is our currency.</div>
+        </div>
+        <div class="value-card r-up">
+          <div class="value-icon"><i class="fa-solid fa-certificate"></i></div>
+          <div class="value-title">Regulatory Compliance</div>
+          <div class="value-desc">Every property we represent is MahaRERA verified with complete legal due diligence. We
+            protect your investment at every step of the process.</div>
+        </div>
+        <div class="value-card r-up">
+          <div class="value-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="value-title">ROI-Driven Thinking</div>
+          <div class="value-desc">Whether buying a home or building a portfolio, we always factor in appreciation
+            potential, rental yields, and long-term capital growth.</div>
+        </div>
+        <div class="value-card r-up">
+          <div class="value-icon"><i class="fa-solid fa-network-wired"></i></div>
+          <div class="value-title">Exclusive Access</div>
+          <div class="value-desc">Our developer relationships give clients privileged access to pre-launch inventory and
+            off-market deals — advantages unavailable through public channels.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- process step by step -->
+
+  <section class="process-section">
+    <div class="section-inner">
+      <div class="r-up" style="text-align:center;max-width:500px;margin:0 auto">
+        <div class="section-eyebrow" style="justify-content:center;color:rgba(212,149,159,.9)"><span class="dot"
+            style="background:var(--rose-light)"></span> Our Approach</div>
+        <h2 class="section-title" style="color:white">Our process is <br><em>Structured and Transparent</em> </h2>
+      </div>
+      <div class="process-steps">
+        <div class="process-step r-up">
+          <div class="step-num">01</div>
+          <div class="step-title">Understanding You</div>
+          <div class="step-desc">We assess your income, liabilities, risk appetite, and long-term goals.</div>
+        </div>
+        <div class="process-step r-up">
+          <div class="step-num">02</div>
+          <div class="step-title">Defining Strategy</div>
+          <div class="step-desc">We identify whether your focus is income, appreciation, or security.</div>
+        </div>
+        <div class="process-step r-up">
+          <div class="step-num">03</div>
+          <div class="step-title">Smart Selection</div>
+          <div class="step-desc">We shortlist properties that match your strategy—not random listings.</div>
+        </div>
+        <div class="process-step r-up">
+          <div class="step-num">04</div>
+          <div class="step-title">Risk Evaluation</div>
+          <div class="step-desc">We analyze legal, financial, and market risks.</div>
+        </div>
+
+        <div class="process-step r-up">
+          <div class="step-num">05</div>
+          <div class="step-title">Execution &amp; Support </div>
+          <div class="step-desc">We guide you till possession and beyond.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ══ FOUNDER ══ -->
+  <section class="team-section">
+    <div class="section-inner">
+      <div class="founder-grid">
+        <div class="founder-img-wrap r-left">
+          <div class="founder-img"><img src="/assets/images/founder.png" alt="Niklesh Kakad"></div>
+          <div class="founder-cert r-scale">
+            <div class="cert-label">MahaRERA No.</div>
+            <div class="cert-value">A011182400687</div>
+          </div>
+        </div>
+        <div class="r-right">
+          <div class="founder-eyebrow"><i class="fa-solid fa-circle-dot fa-xs"></i> &nbsp;Meet the Founder</div>
+          <h2 class="founder-name">Niklesh <em>Kakad</em></h2>
+          <p class="founder-title-text">Founder &amp; Principal Consultant, NK Realty</p>
+          <p class="founder-bio">With over a decade of hands-on experience in Mumbai’s highly competitive real estate
+            market, Niklesh Kakad is recognized
+            as a trusted real estate consultant in Mumbai, known for delivering strategic, transparent, and
+            result-driven property
+            advisory services.</p>
+
+          <p class="founder-bio">As the Founder of NK Realty Consultants, he has successfully facilitated ₹100+ crore
+            worth of
+            real estate transactions,
+            spanning residential properties, commercial spaces, and high-return investment opportunities across key
+            locations in
+            Mumbai.</p>
+          <p class="founder-bio">Niklesh brings deep market intelligence and hyper-local expertise in the western
+            suburbs, including Andheri, Borivali,
+            Malad, and Dahisar, along with a strong network of reputed developers and property owners. His insights help
+            clients
+            identify high-growth properties, rental income assets, and long-term investment opportunities with
+            confidence.</p>
+          <p class="founder-bio">
+            Known for his client-first approach and ethical advisory, Niklesh works closely with every client—whether a
+            first-time
+            homebuyer, investor, or HNI—to understand their financial goals and provide customized real estate
+            solutions.
+          </p>
+          <p class="founder-bio">At NK Realty Consultants, his focus goes beyond transactions—he ensures every client
+            makes smart, secure, and
+            future-ready property decisions.</p>
+          <div class="contact-list">
+            <a href="tel:+918181039039" class="contact-item"><i class="fa-solid fa-phone"></i><span>+91 81810
+                39039</span></a>
+            <a href="mailto:nkrealtyconsultants@gmail.com" class="contact-item"><i
+                class="fa-solid fa-envelope"></i><span>nkrealtyconsultants@gmail.com</span></a>
+            <a href="https://www.nikhlesh.com" target="_blank" class="contact-item"><i
+                class="fa-solid fa-globe"></i><span>www.nikhlesh.com</span></a>
+          </div>
+          <div class="founder-socials">
+            <a href="https://instagram.com" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://linkedin.com" target="_blank" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://wa.me/918181039039" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Mission and Vission -->
+
+  <section class="vision-section">
+    <div class="section-inner">
+
+      <div class="vm-header">
+        <div class="section-eyebrow">
+          <span class="dot"></span> Our Foundation
+        </div>
+        <h2 class="section-title">
+          Vision & <em>Mission</em>
+        </h2>
+      </div>
+
+      <div class="vm-grid">
+
+        <!-- Vision -->
+        <div class="vm-card">
+          <div class="vm-icon">
+            <i class="fa-solid fa-eye"></i>
+          </div>
+          <h3 class="vm-title">Our Vision</h3>
+          <p class="vm-desc">
+            To become a trusted name in real estate by transforming how people think and invest in property.
+          </p>
+        </div>
+
+        <!-- Mission -->
+        <div class="vm-card">
+          <div class="vm-icon">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+          <h3 class="vm-title">Our Mission</h3>
+          <p class="vm-desc">
+            To empower every client with the knowledge and strategy required to create long-term wealth.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+  <!-- ══ MILESTONES ══ -->
+  <section class="milestones-section">
+    <div class="section-inner">
+      <div class="r-up" style="text-align:center;max-width:460px;margin:0 auto">
+        <div class="section-eyebrow" style="justify-content:center"><span class="dot"></span> Our Track Record</div>
+        <h2 class="section-title">Numbers That <em>Speak</em></h2>
+      </div>
+      <div class="milestones-grid">
+        <div class="milestone-item r-up">
+          <div class="milestone-icon"><i class="fa-solid fa-coins"></i></div>
+          <div class="milestone-num"><sup>₹</sup><span class="counter" data-target="100">0</span>+</div>
+          <div class="milestone-label">Crore Transaction Value Closed</div>
+        </div>
+        <div class="milestone-item r-up">
+          <div class="milestone-icon"><i class="fa-solid fa-handshake"></i></div>
+          <div class="milestone-num"><span class="counter" data-target="50">0</span>+</div>
+          <div class="milestone-label">Successful Deals Executed</div>
+        </div>
+        <div class="milestone-item r-up">
+          <div class="milestone-icon"><i class="fa-solid fa-building"></i></div>
+          <div class="milestone-num"><span class="counter" data-target="10">0</span>+</div>
+          <div class="milestone-label">Years of Real Estate Experience</div>
+        </div>
+        <div class="milestone-item r-up">
+          <div class="milestone-icon"><i class="fa-solid fa-users"></i></div>
+          <div class="milestone-num"><span class="counter" data-target="150">0</span>+</div>
+          <div class="milestone-label">Investors &amp; Corporates Serviced</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+
+  <section class="why-section">
+    <div class="section-inner why-grid">
+
+      <!-- LEFT SIDE (IMAGE STACK) -->
+
+
+      <div class="why-left">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1200" alt="">
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="why-right">
+
+        <div class="section-eyebrow">
+          <span class="dot"></span> Why NK Realty
+        </div>
+
+        <h2 class="section-title">
+          Built on <em>Trust, Strategy & Guidance</em>
+        </h2>
+
+        <!-- LIST -->
+        <div class="why-list">
+
+          <div class="why-item">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <div>
+              <h4>Education-Driven Approach</h4>
+              <p>We don’t sell properties—we educate you first, so you make the right decision with confidence.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div>
+              <h4>Strategy Before Selection</h4>
+              <p>We understand your financial goals before recommending any property.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+              <h4>Verified & Secure Deals</h4>
+              <p>Every property goes through legal and financial checks to minimize risk.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <i class="fa-solid fa-handshake"></i>
+            <div>
+              <h4>End-to-End Support</h4>
+              <p>From consultation to closing, we handle everything seamlessly.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Specification -->
+  <section class="spec-section">
+    <div class="section-inner">
+
+      <div class="spec-header">
+        <div class="section-eyebrow">
+          <span class="dot"></span> Our Expertise
+        </div>
+        <h2 class="section-title">
+          What We <em>Specialise In</em>
+        </h2>
+      </div>
+
+      <div class="spec-grid">
+
+        <div class="spec-card">
+          <div class="spec-top">
+            <div class="spec-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="spec-title">Investment Properties</div>
+          </div>
+          <div class="spec-desc">
+            We identify high-growth properties that deliver strong capital appreciation over time.
+            Our approach is driven by data, location insights, and market timing.
+          </div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-top">
+            <div class="spec-icon"><i class="fa-solid fa-coins"></i></div>
+            <div class="spec-title">Rental Income Assets</div>
+          </div>
+          <div class="spec-desc">
+            We help you invest in properties that generate stable and consistent rental income.
+            Ideal for passive income and long-term financial security.
+          </div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-top">
+            <div class="spec-icon"><i class="fa-solid fa-building"></i></div>
+            <div class="spec-title">Commercial Leasing</div>
+          </div>
+          <div class="spec-desc">
+            From office spaces to retail units, we provide strategic leasing solutions.
+            Focused on maximizing returns and minimizing vacancy risks.
+          </div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-top">
+            <div class="spec-icon"><i class="fa-solid fa-rocket"></i></div>
+            <div class="spec-title">Pre-Launch Opportunities</div>
+          </div>
+          <div class="spec-desc">
+            Get early access to premium projects at pre-launch pricing.
+            Benefit from lower entry cost and higher appreciation potential.
+          </div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-top">
+            <div class="spec-icon"><i class="fa-solid fa-gavel"></i></div>
+            <div class="spec-title">Auction Deals</div>
+          </div>
+          <div class="spec-desc">
+            We guide you through bank and court auction properties.
+            Helping you secure undervalued assets with proper legal due diligence.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══ CTA ══ -->
+  <section class="cta-section">
+    <div class="cta-bg"></div>
+    <div class="cta-inner r-up">
+      <div class="section-eyebrow" style="justify-content:center;color:rgba(212,149,159,.9)"><span class="dot"
+          style="background:var(--rose-light)"></span> Ready to Begin?</div>
+      <h2>Let's Find Your <em>Perfect Property</em></h2>
+      <p>Whether you're buying your first home, expanding your portfolio, or looking for the perfect commercial space —
+        we're here to make it happen.</p>
+      <div class="cta-btns">
+        <a href="properties.html" class="btn-primary"><i class="fa-solid fa-compass fa-xs"></i> Browse All
+          Properties</a>
+        <a href="#" class="btn-outline-light" id="open-inquiry2"><i class="fa-solid fa-paper-plane fa-xs"></i> Send an
+          Enquiry</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-wrap">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Good_Food_Display_-_NCI_Visuals_Online.jpg/1px-Good_Food_Display_-_NCI_Visuals_Online.jpg"
+            alt="NK Realty Logo" class="footer-logo-img"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="footer-logo-text" style="display:none">NK Realty</span>
+        </div>
+        <p class="footer-about">NK Realty Consultants specialises in premium residential and commercial real estate
+          advisory across Mumbai — built on transparency, trust, and long-term value creation.</p>
+        <div class="footer-socials">
+          <a href="https://facebook.com" target="_blank" class="fsocial"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" class="fsocial"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com" target="_blank" class="fsocial"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://wa.me/918181039039" target="_blank" class="fsocial"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="properties.html">Properties</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Property Types</h4>
+        <div class="footer-links">
+          <a href="properties.html">Residential</a>
+          <a href="properties.html">Commercial</a>
+          <a href="properties.html">New Launch</a>
+          <a href="properties.html">Resale</a>
+          <a href="properties.html">Rental</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-list">
+          <div class="fcontact-item"><i class="fa-solid fa-phone"></i><a href="tel:+918181039039">+91 81810 39039</a>
+          </div>
+          <div class="fcontact-item"><i class="fa-solid fa-envelope"></i><a
+              href="mailto:nkrealtyconsultants@gmail.com">nkrealtyconsultants@gmail.com</a></div>
+          <div class="fcontact-item"><i class="fa-solid fa-globe"></i><a href="https://www.nikhlesh.com"
+              target="_blank">www.nikhlesh.com</a></div>
+          <div class="fcontact-item"><i class="fa-solid fa-location-dot"></i><span>Mumbai, Maharashtra, India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NK Realty Consultants. All rights reserved.</p>
+      <p class="footer-rera">MahaRERA: A011182400687</p>
+    </div>
+  </footer>
+
+  <!-- ══ INQUIRY MODAL ══ -->
+  <div id="inquiry-overlay">
+    <div id="inquiry-modal">
+      <button class="inq-close" id="close-inquiry"><i class="fa-solid fa-xmark"></i></button>
+      <div class="inq-eyebrow"><i class="fa-solid fa-circle-dot fa-xs"></i> &nbsp;Get in Touch</div>
+      <h2 class="inq-title">Send an Enquiry</h2>
+      <form class="inq-form" onsubmit="return false">
+        <input type="text" class="inq-input" placeholder="Your Name" required>
+        <input type="email" class="inq-input" placeholder="Email Address" required>
+        <input type="tel" class="inq-input" placeholder="Contact Number" required>
+        <textarea class="inq-input inq-textarea" placeholder="Tell us about your requirement…"></textarea>
+        <button type="submit" class="inq-submit"><i class="fa-solid fa-paper-plane fa-xs"></i> Submit Enquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const lenis = new Lenis({ duration: 1.25, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smooth: true, smoothTouch: false });
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const cur = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function tick() { rx += (mx - rx) * .17; ry += (my - ry) * .17; if (cur) { cur.style.left = mx + 'px'; cur.style.top = my + 'px'; } if (ring) { ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; } requestAnimationFrame(tick); })();
+
+    const hbg = document.getElementById('hamburger');
+    const mNav = document.getElementById('mobile-nav');
+    hbg.addEventListener('click', () => { hbg.classList.toggle('open'); mNav.classList.toggle('open'); });
+    mNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hbg.classList.remove('open'); mNav.classList.remove('open'); }));
+
+    ScrollTrigger.create({ start: 'top -80', onEnter: () => navbar.classList.add('scrolled'), onLeaveBack: () => navbar.classList.remove('scrolled') });
+
+    // Hero entrance
+    gsap.timeline({ delay: .15 })
+      .from('.page-hero-eyebrow', { opacity: 0, y: 20, duration: .7, ease: 'power3.out' })
+      .from('#ph1', { opacity: 0, y: 40, duration: .9, ease: 'expo.out' }, '-=.3')
+      .from('#ph2', { opacity: 0, y: 20, duration: .7, ease: 'power2.out' }, '-=.5');
+
+    function reveal(el, vars) { gsap.to(el, { ...vars, opacity: 1, x: 0, y: 0, scale: 1, duration: vars.dur || .72, ease: vars.ease || 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' } }); }
+    document.querySelectorAll('.r-up').forEach((el, i) => reveal(el, { delay: (i % 4) * .07 }));
+    document.querySelectorAll('.r-left').forEach(el => reveal(el, {}));
+    document.querySelectorAll('.r-right').forEach(el => reveal(el, {}));
+    document.querySelectorAll('.r-scale').forEach(el => reveal(el, { ease: 'back.out(1.4)' }));
+
+    document.querySelectorAll('.counter').forEach(c => {
+      const target = parseInt(c.dataset.target);
+      ScrollTrigger.create({ trigger: c, start: 'top 88%', once: true, onEnter: () => gsap.fromTo(c, { innerText: 0 }, { innerText: target, duration: 1.8, ease: 'power2.out', snap: { innerText: 1 }, onUpdate() { c.textContent = Math.round(parseFloat(this.targets()[0].innerText)); } }) });
+    });
+
+    const overlay = document.getElementById('inquiry-overlay');
+    const modal = document.getElementById('inquiry-modal');
+    function openInq() { overlay.style.pointerEvents = 'all'; overlay.classList.add('open'); document.body.style.overflow = 'hidden'; lenis.stop(); gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.out' }); gsap.fromTo(modal, { y: 36, scale: .95, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .45, ease: 'expo.out' }); }
+    function closeInq() { gsap.to(modal, { y: 24, scale: .96, opacity: 0, duration: .25, ease: 'power2.in' }); gsap.to(overlay, { opacity: 0, duration: .3, ease: 'power2.in', onComplete: () => { overlay.classList.remove('open'); overlay.style.pointerEvents = 'none'; document.body.style.overflow = ''; lenis.start(); } }); }
+    ['open-inquiry', 'open-inquiry2'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('click', e => { e.preventDefault(); openInq(); }); });
+    document.getElementById('open-inquiry-mob').addEventListener('click', e => { e.preventDefault(); openInq(); });
+    document.getElementById('close-inquiry').addEventListener('click', closeInq);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeInq(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeInq(); });
+  </script>
+</body>
+
+</html>

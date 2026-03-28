@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | NK Realty Consultants</title>
+  <link rel="icon" type="image/png" href="watermark-logo.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="watermark-logo.png" sizes="16x16">
+
+  <!-- Apple touch icon for iOS devices -->
+  <link rel="apple-touch-icon" href="watermark-logo.png" sizes="180x180">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <style>
+    :root {
+      --rose: #b76e79;
+      --rose-dark: #8f4f59;
+      --rose-light: #d4959f;
+      --rose-pale: #f5e8ea;
+      --charcoal: #0e0e1a;
+      --charcoal-2: #1a1a2e;
+      --warm-white: #faf8f6;
+      --sand: #e8e0d5;
+      --sand-dark: #c8bfb3;
+      --text-muted: #7a7a8a;
+      --gold: #c9a84c;
+      --px: clamp(20px, 5vw, 60px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    @media (hover:none) {
+      body {
+        cursor: auto;
+      }
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    #cursor,
+    #cursor-ring {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    #cursor {
+      width: 11px;
+      height: 11px;
+      background: var(--rose);
+      transition: width .3s, height .3s, background .3s;
+    }
+
+    #cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--rose);
+      opacity: .65;
+      transition: width .3s, height .3s;
+      z-index: 9998;
+    }
+
+    body:has(a:hover) #cursor,
+    body:has(button:hover) #cursor {
+      width: 18px;
+      height: 18px;
+      background: var(--rose-dark);
+    }
+
+    body:has(a:hover) #cursor-ring,
+    body:has(button:hover) #cursor-ring {
+      width: 52px;
+      height: 52px;
+      opacity: .35;
+    }
+
+    @media (max-width:1024px) {
+
+      #cursor,
+      #cursor-ring {
+        display: none;
+      }
+
+      body {
+        cursor: auto;
+      }
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 500;
+      transition: background .4s, box-shadow .4s;
+    }
+
+    header.scrolled {
+      background: rgba(250, 248, 246, .96);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 var(--sand);
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
+      padding: 0 var(--px);
+    }
+
+    .logo-img-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 44px;
+      width: auto;
+      /* filter: brightness(0) invert(1); */
+      /* transition: filter .4s; */
+    }
+
+    header.scrolled .logo-img {
+      filter: none;
+    }
+
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    header.scrolled .logo-text {
+      color: var(--rose);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .desktop-nav a {
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .85);
+      text-decoration: none;
+      transition: color .25s;
+      position: relative;
+    }
+
+    .desktop-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--rose);
+      transition: width .3s;
+    }
+
+    .desktop-nav a:hover::after,
+    .desktop-nav a.active::after {
+      width: 100%;
+    }
+
+    header.scrolled .desktop-nav a {
+      color: black;
+    }
+
+    /* 
+    .desktop-nav a:hover,
+    .desktop-nav a.active {
+      color: var(--rose);
+    } */
+
+    header.scrolled .desktop-nav a:hover,
+    header.scrolled .desktop-nav a.active {
+      color: black;
+    }
+
+    .nav-cta {
+      padding: 9px 22px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, .5);
+      color: white;
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: transparent;
+      cursor: pointer;
+      transition: all .3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-cta:hover {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: white;
+    }
+
+    header.scrolled .nav-cta {
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    header.scrolled .nav-cta:hover {
+      background: var(--rose);
+      color: white;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: white;
+      border-radius: 2px;
+      transition: all .3s;
+      display: block;
+    }
+
+    header.scrolled .hamburger span {
+      background: var(--charcoal);
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      position: fixed;
+      top: 76px;
+      left: 0;
+      width: 100%;
+      background: rgba(250, 248, 246, .98);
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      padding: 0 var(--px);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .45s ease, padding .45s;
+      border-bottom: 1px solid transparent;
+      z-index: 499;
+    }
+
+    .mobile-nav.open {
+      max-height: 400px;
+      padding: 24px var(--px) 32px;
+      border-bottom-color: var(--sand);
+    }
+
+    .mobile-nav a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      text-decoration: none;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: color .2s;
+    }
+
+    .mobile-nav a:hover {
+      color: var(--rose);
+    }
+
+    .mobile-nav a:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-nav .mob-cta {
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 10px;
+      background: var(--rose);
+      color: white;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      transition: background .2s;
+    }
+
+    .mobile-nav .mob-cta:hover {
+      background: var(--rose-dark);
+      border-bottom: none;
+    }
+
+    @media (max-width:1024px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    .section-inner {
+      max-width: 1400px;
+      margin: auto;
+      padding: 0 var(--px);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 16px;
+    }
+
+    .section-eyebrow .dot {
+      width: 5px;
+      height: 5px;
+      background: var(--rose);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3.2vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--charcoal);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: clamp(10px, 1.5vh, 14px) clamp(20px, 2.5vw, 30px);
+      border-radius: 50px;
+      background: var(--rose);
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s, transform .2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--rose-dark);
+      transform: translateY(-2px);
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      position: relative;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      background: url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1800&q=90') center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(14, 14, 26, .78) 0%, rgba(14, 14, 26, .4) 60%, rgba(183, 110, 121, .2) 100%);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 120px var(--px) 80px;
+      max-width: 1400px;
+      margin: auto;
+      width: 100%;
+    }
+
+    .page-hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--rose-light);
+      margin-bottom: 18px;
+    }
+
+    .page-hero-eyebrow .line {
+      width: 36px;
+      height: 1px;
+      background: var(--rose-light);
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      font-weight: 300;
+      color: white;
+      line-height: 1.1;
+    }
+
+    .page-hero h1 em {
+      font-style: italic;
+      color: var(--rose-light);
+    }
+
+    .page-hero p {
+      font-size: clamp(.88rem, 1.2vw, 1rem);
+      color: rgba(255, 255, 255, .62);
+      max-width: 460px;
+      line-height: 1.7;
+      margin-top: 16px;
+    }
+
+    /* SERVICES MAIN */
+    .services-section {
+      padding: clamp(60px, 10vw, 120px) 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: clamp(40px, 5vw, 64px);
+    }
+
+    .service-card {
+      padding: clamp(28px, 3.5vw, 44px) clamp(22px, 2.8vw, 36px);
+      border-radius: 14px;
+      border: 1px solid var(--sand);
+      background: white;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--rose-pale) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .4s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 55px rgba(183, 110, 121, .12);
+      border-color: var(--rose-light);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem;
+      font-weight: 300;
+      color: var(--sand-dark);
+      line-height: 1;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+      transition: color .3s;
+    }
+
+    .service-card:hover .service-num {
+      color: var(--rose-light);
+    }
+
+    .service-icon {
+      font-size: 1.3rem;
+      color: var(--rose);
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-desc {
+      font-size: .85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 16px;
+    }
+
+    .service-features {
+      list-style: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-features li {
+      font-size: .8rem;
+      color: var(--text-muted);
+      padding: 5px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .service-features li:last-child {
+      border-bottom: none;
+    }
+
+    .service-features li i {
+      color: var(--rose);
+      font-size: .65rem;
+      flex-shrink: 0;
+    }
+
+    /* PROCESS */
+    .process-section {
+      padding: clamp(60px, 10vw, 120px) 0;
+      background: var(--charcoal);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: clamp(40px, 5vw, 64px);
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: rgba(183, 110, 121, .25);
+      z-index: 0;
+    }
+
+    .process-step {
+      padding: 0 clamp(12px, 2vw, 24px);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--charcoal-2);
+      border: 1.5px solid rgba(183, 110, 121, .35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--rose-light);
+      position: relative;
+      z-index: 1;
+      transition: background .3s, border-color .3s;
+    }
+
+    .process-step:hover .step-num {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: white;
+    }
+
+    .step-title {
+      font-size: .95rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: .8rem;
+      color: rgba(255, 255, 255, .42);
+      line-height: 1.65;
+    }
+
+    /* SPECIALISATIONS */
+    .spec-section {
+      padding: clamp(60px, 10vw, 120px) 0;
+      background: white;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: clamp(40px, 5vw, 64px);
+    }
+
+    .spec-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: clamp(20px, 2.5vw, 32px);
+      border-radius: 14px;
+      border: 1px solid var(--sand);
+      background: var(--warm-white);
+      transition: border-color .3s, box-shadow .3s, transform .3s;
+    }
+
+    .spec-card:hover {
+      border-color: var(--rose-light);
+      box-shadow: 0 14px 40px rgba(183, 110, 121, .1);
+      transform: translateY(-3px);
+    }
+
+    .spec-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--rose-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--rose);
+      flex-shrink: 0;
+    }
+
+    .spec-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .spec-desc {
+      font-size: .84rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: clamp(60px, 10vw, 100px) 0;
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80') center/cover;
+      opacity: .1;
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 660px;
+      margin: auto;
+      padding: 0 var(--px);
+    }
+
+    .cta-inner h2 {
+      font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+      font-weight: 400;
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .cta-inner h2 em {
+      font-style: italic;
+      color: var(--rose-light);
+    }
+
+    .cta-inner p {
+      font-size: .92rem;
+      color: rgba(255, 255, 255, .52);
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: clamp(9px, 1.4vh, 13px) clamp(20px, 2.5vw, 30px);
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, .4);
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      font-weight: 500;
+      text-decoration: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all .3s;
+      white-space: nowrap;
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal);
+      padding: clamp(50px, 7vw, 80px) 0 0;
+    }
+
+    .footer-grid {
+      max-width: 1400px;
+      margin: auto;
+      padding: 0 var(--px) clamp(40px, 5vw, 60px);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: clamp(28px, 5vw, 60px);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .footer-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .footer-logo-img {
+      height: 38px;
+      width: auto;
+      filter: brightness(0) invert(1);
+      opacity: .85;
+    }
+
+    .footer-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: white;
+      display: none;
+    }
+
+    .footer-about {
+      font-size: .84rem;
+      color: rgba(255, 255, 255, .38);
+      line-height: 1.75;
+      margin-bottom: 26px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 8px;
+    }
+
+    .fsocial {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .14);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .45);
+      font-size: .78rem;
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .fsocial:hover {
+      border-color: var(--rose);
+      background: var(--rose);
+      color: white;
+    }
+
+    .footer-col h4 {
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .36);
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-links a {
+      font-size: .86rem;
+      color: rgba(255, 255, 255, .5);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--rose);
+    }
+
+    .footer-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .fcontact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: .82rem;
+      color: rgba(255, 255, 255, .46);
+    }
+
+    .fcontact-item i {
+      color: var(--rose);
+      margin-top: 2px;
+      font-size: .76rem;
+      width: 13px;
+      flex-shrink: 0;
+    }
+
+    .fcontact-item a {
+      color: rgba(255, 255, 255, .5);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .fcontact-item a:hover {
+      color: var(--rose);
+    }
+
+    .footer-bottom {
+      max-width: 1400px;
+      margin: auto;
+      padding: clamp(16px, 2.5vw, 24px) var(--px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-bottom p {
+      font-size: .78rem;
+      color: rgba(255, 255, 255, .25);
+    }
+
+    .footer-rera {
+      font-size: .73rem;
+      color: rgba(255, 255, 255, .22);
+    }
+
+    /* INQUIRY MODAL */
+    #inquiry-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(14, 14, 26, .7);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #inquiry-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    #inquiry-modal {
+      background: white;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: clamp(28px, 5vw, 44px) clamp(24px, 4vw, 40px);
+      position: relative;
+      transform: translateY(32px) scale(.96);
+    }
+
+    #inquiry-overlay.open #inquiry-modal {
+      transform: none;
+    }
+
+    .inq-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--warm-white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--charcoal);
+      transition: background .2s, transform .2s;
+    }
+
+    .inq-close:hover {
+      background: var(--rose);
+      color: white;
+      transform: rotate(90deg);
+    }
+
+    .inq-eyebrow {
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 6px;
+    }
+
+    .inq-title {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 24px;
+    }
+
+    .inq-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .inq-input {
+      border: 1.5px solid var(--sand);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+    }
+
+    .inq-input:focus {
+      border-color: var(--rose);
+    }
+
+    .inq-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .inq-textarea {
+      resize: none;
+      min-height: 90px;
+    }
+
+    .inq-submit {
+      padding: 12px;
+      border-radius: 9px;
+      background: var(--rose);
+      color: white;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .inq-submit:hover {
+      background: var(--rose-dark);
+      transform: translateY(-1px);
+    }
+
+    .r-up {
+      opacity: 0;
+      transform: translateY(48px);
+    }
+
+    .r-left {
+      opacity: 0;
+      transform: translateX(-36px);
+    }
+
+    .r-right {
+      opacity: 0;
+      transform: translateX(36px);
+    }
+
+    .r-scale {
+      opacity: 0;
+      transform: scale(.92);
+    }
+
+    @media (max-width:1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px;
+      }
+
+      .process-steps::before {
+        display: none;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width:640px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .cta-btns {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ══ NAVBAR ══ -->
+  <header id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo-img-wrap">
+        <img src="assets/images/watermark-logo.png" alt="NK Realty Logo" class="logo-img">
+        <span class="logo-text">NK Realty</span>
+      </a>
+      <nav class="desktop-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="properties.html">Properties</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="knowledge.html">Knowledge Center</a>
+
+        <a href="contact.html">Contact</a>
+        <a href="#" class="nav-cta" id="open-inquiry"><i class="fa-solid fa-paper-plane fa-xs"></i> Enquire</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home <i class="fa-solid fa-chevron-right fa-xs" style="color:var(--text-muted)"></i></a>
+    <a href="about.html">About Us<i class="fa-solid fa-chevron-right fa-xs" style="color:var(--text-muted)"></i></a>
+    <a href="properties.html">Properties <i class="fa-solid fa-chevron-right fa-xs"
+        style="color:var(--text-muted)"></i></a>
+    <a href="services.html">Services <i class="fa-solid fa-chevron-right fa-xs" style="color:var(--text-muted)"></i></a>
+    <a href="knowledge.html">Knowledge Center <i class="fa-solid fa-chevron-right fa-xs"
+        style="color:var(--text-muted)"></i></a>
+
+    <a href="contact.html">Contact <i class="fa-solid fa-chevron-right fa-xs" style="color:var(--text-muted)"></i></a>
+    <a href="#" class="mob-cta" id="open-inquiry-mob"><i class="fa-solid fa-paper-plane fa-xs"></i> &nbsp;Send an
+      Enquiry</a>
+  </div>
+
+  <!-- ══ PAGE HERO ══ -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-hero-eyebrow"><span class="line"></span>What We Do<span class="line"></span></div>
+      <h1 id="ph1">Our <em>Services</em></h1>
+      <p id="ph2">Comprehensive real estate solutions for homebuyers, investors, and businesses across Mumbai.</p>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES GRID ══ -->
+  <section class="services-section">
+    <div class="section-inner">
+      <div class="r-up" style="text-align:center;max-width:520px;margin:0 auto">
+        <div class="section-eyebrow" style="justify-content:center"><span class="dot"></span> Our Services</div>
+        <h2 class="section-title">Everything You Need,<br><em>Under One Roof</em></h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card r-up">
+          <div class="service-num">01</div>
+          <div class="service-icon"><i class="fa-solid fa-house-chimney"></i></div>
+          <div class="service-title">Residential Sales</div>
+          <div class="service-desc">From studio apartments to luxury penthouses — we match buyers with the perfect home
+            across Mumbai's top localities.</div>
+          <ul class="service-features">
+            <li><i class="fa-solid fa-check"></i>1 BHK to 5 BHK options</li>
+            <li><i class="fa-solid fa-check"></i>New launch &amp; resale</li>
+            <li><i class="fa-solid fa-check"></i>Site visits arranged</li>
+            <li><i class="fa-solid fa-check"></i>Negotiation support</li>
+          </ul>
+        </div>
+        <div class="service-card r-up">
+          <div class="service-num">02</div>
+          <div class="service-icon"><i class="fa-solid fa-building"></i></div>
+          <div class="service-title">Commercial Leasing</div>
+          <div class="service-desc">Office spaces, showrooms, retail units — strategic commercial leasing advisory for
+            businesses of every scale.</div>
+          <ul class="service-features">
+            <li><i class="fa-solid fa-check"></i>Office &amp; co-working spaces</li>
+            <li><i class="fa-solid fa-check"></i>Retail &amp; showroom units</li>
+            <li><i class="fa-solid fa-check"></i>Corporate lease structuring</li>
+            <li><i class="fa-solid fa-check"></i>Rent negotiation</li>
+          </ul>
+        </div>
+        <div class="service-card r-up">
+          <div class="service-num">03</div>
+          <div class="service-icon"><i class="fa-solid fa-chart-pie"></i></div>
+          <div class="service-title">Investment Advisory</div>
+          <div class="service-desc">Data-driven guidance on high-yield properties, pre-launch projects, and portfolio
+            diversification strategies.</div>
+          <ul class="service-features">
+            <li><i class="fa-solid fa-check"></i>Pre-launch project access</li>
+            <li><i class="fa-solid fa-check"></i>Pre-leased investment</li>
+            <li><i class="fa-solid fa-check"></i>Portfolio strategy</li>
+            <li><i class="fa-solid fa-check"></i>ROI analysis</li>
+          </ul>
+        </div>
+        <div class="service-card r-up">
+          <div class="service-num">04</div>
+          <div class="service-icon"><i class="fa-solid fa-key"></i></div>
+          <div class="service-title">Rental Management</div>
+          <div class="service-desc">End-to-end rental solutions — tenant sourcing, lease management, and property
+            handover handled professionally.</div>
+          <ul class="service-features">
+            <li><i class="fa-solid fa-check"></i>Verified tenant sourcing</li>
+            <li><i class="fa-solid fa-check"></i>Lease agreement drafting</li>
+            <li><i class="fa-solid fa-check"></i>Rent collection support</li>
+            <li><i class="fa-solid fa-check"></i>Property handover</li>
+          </ul>
+        </div>
+        <div class="service-card r-up">
+          <div class="service-num">05</div>
+          <div class="service-icon"><i class="fa-solid fa-file-contract"></i></div>
+          <div class="service-title">Legal &amp; Documentation</div>
+          <div class="service-desc">Complete assistance with sale agreements, property registration, title verification,
+            and statutory compliance.</div>
+          <ul class="service-features">
+            <li><i class="fa-solid fa-check"></i>Title &amp; encumbrance checks</li>
+            <li><i class="fa-solid fa-check"></i>RERA compliance review</li>
+            <li><i class="fa-solid fa-check"></i>Agreement drafting</li>
+            <li><i class="fa-solid fa-check"></i>Registration guidance</li>
+          </ul>
+        </div>
+        <div class="service-card r-up">
+          <div class="service-num">06</div>
+          <div class="service-icon"><i class="fa-solid fa-landmark"></i></div>
+          <div class="service-title">Home Loan Assistance</div>
+          <div class="service-desc">Connecting you with trusted banking partners for competitive home loan rates and
+            seamless disbursement.</div>
+          <ul class="service-features">
+            <li><i class="fa-solid fa-check"></i>Bank &amp; NBFC tie-ups</li>
+            <li><i class="fa-solid fa-check"></i>Rate comparison</li>
+            <li><i class="fa-solid fa-check"></i>Documentation support</li>
+            <li><i class="fa-solid fa-check"></i>Disbursement follow-up</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PROCESS ══ -->
+  <section class="process-section">
+    <div class="section-inner">
+      <div class="r-up" style="text-align:center;max-width:500px;margin:0 auto">
+        <div class="section-eyebrow" style="justify-content:center;color:rgba(212,149,159,.9)"><span class="dot"
+            style="background:var(--rose-light)"></span> How It Works</div>
+        <h2 class="section-title" style="color:white">Our Simple <em>4-Step</em> Process</h2>
+      </div>
+      <div class="process-steps">
+        <div class="process-step r-up">
+          <div class="step-num">01</div>
+          <div class="step-title">Initial Consultation</div>
+          <div class="step-desc">We understand your goals, budget, and preferences through a detailed one-on-one
+            consultation.</div>
+        </div>
+        <div class="process-step r-up">
+          <div class="step-num">02</div>
+          <div class="step-title">Curated Shortlist</div>
+          <div class="step-desc">We present a handpicked selection of properties matched to your specific requirements
+            and investment goals.</div>
+        </div>
+        <div class="process-step r-up">
+          <div class="step-num">03</div>
+          <div class="step-title">Site Visits &amp; Due Diligence</div>
+          <div class="step-desc">We arrange visits, conduct legal verification, and provide complete transparency on
+            every shortlisted property.</div>
+        </div>
+        <div class="process-step r-up">
+          <div class="step-num">04</div>
+          <div class="step-title">Deal Closure</div>
+          <div class="step-desc">From negotiation to registration, we handle all formalities ensuring a smooth and
+            stress-free transaction.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SPECIALISATIONS ══ -->
+  <section class="spec-section">
+    <div class="section-inner">
+      <div class="r-up" style="text-align:center;max-width:500px;margin:0 auto">
+        <div class="section-eyebrow" style="justify-content:center"><span class="dot"></span> Areas of Expertise</div>
+        <h2 class="section-title">Our <em>Specialisations</em></h2>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-card r-left">
+          <div class="spec-icon"><i class="fa-solid fa-star"></i></div>
+          <div>
+            <div class="spec-title">Pre-Launch &amp; New Launch Projects</div>
+            <div class="spec-desc">Our exclusive developer partnerships give clients first access to pre-launch projects
+              at the best prices — before they hit the open market. This translates to superior appreciation potential
+              and early-mover advantages.</div>
+          </div>
+        </div>
+        <div class="spec-card r-right">
+          <div class="spec-icon"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+          <div>
+            <div class="spec-title">Pre-Leased Commercial Investment</div>
+            <div class="spec-desc">We source pre-leased commercial properties with long-term tenants already in place,
+              providing investors with immediate rental income and a professionally managed asset from day one.</div>
+          </div>
+        </div>
+        <div class="spec-card r-left">
+          <div class="spec-icon"><i class="fa-solid fa-gavel"></i></div>
+          <div>
+            <div class="spec-title">Auction Property Advisory</div>
+            <div class="spec-desc">We guide clients through bank and court auction properties, helping them identify
+              genuine opportunities, navigate the legal complexities, and secure assets at below-market valuations.
+            </div>
+          </div>
+        </div>
+        <div class="spec-card r-right">
+          <div class="spec-icon"><i class="fa-solid fa-gem"></i></div>
+          <div>
+            <div class="spec-title">HNI &amp; Portfolio Investment Planning</div>
+            <div class="spec-desc">For high-net-worth clients, we develop bespoke real estate portfolio strategies
+              across multiple asset classes — residential, commercial, and mixed-use — with a focus on passive income
+              and capital growth.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA ══ -->
+  <section class="cta-section">
+    <div class="cta-bg"></div>
+    <div class="cta-inner r-up">
+      <div class="section-eyebrow" style="justify-content:center;color:rgba(212,149,159,.9)"><span class="dot"
+          style="background:var(--rose-light)"></span> Get Started</div>
+      <h2>Let's Build Your <em>Real Estate</em> Vision</h2>
+      <p>Whether you're a first-time buyer or a seasoned investor, our team is ready to create a strategy tailored
+        specifically for you.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="btn-primary"><i class="fa-solid fa-phone fa-xs"></i> Book a Consultation</a>
+        <a href="properties.html" class="btn-outline-light"><i class="fa-solid fa-compass fa-xs"></i> Browse
+          Properties</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-wrap">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Good_Food_Display_-_NCI_Visuals_Online.jpg/1px-Good_Food_Display_-_NCI_Visuals_Online.jpg"
+            alt="NK Realty Logo" class="footer-logo-img"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="footer-logo-text" style="display:none">NK Realty</span>
+        </div>
+        <p class="footer-about">NK Realty Consultants specialises in premium residential and commercial real estate
+          advisory across Mumbai — built on transparency, trust, and long-term value creation.</p>
+        <div class="footer-socials">
+          <a href="https://facebook.com" target="_blank" class="fsocial"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" class="fsocial"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com" target="_blank" class="fsocial"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://wa.me/918181039039" target="_blank" class="fsocial"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="properties.html">Properties</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Property Types</h4>
+        <div class="footer-links">
+          <a href="properties.html">Residential</a>
+          <a href="properties.html">Commercial</a>
+          <a href="properties.html">New Launch</a>
+          <a href="properties.html">Resale</a>
+          <a href="properties.html">Rental</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-list">
+          <div class="fcontact-item"><i class="fa-solid fa-phone"></i><a href="tel:+918181039039">+91 81810 39039</a>
+          </div>
+          <div class="fcontact-item"><i class="fa-solid fa-envelope"></i><a
+              href="mailto:nkrealtyconsultants@gmail.com">nkrealtyconsultants@gmail.com</a></div>
+          <div class="fcontact-item"><i class="fa-solid fa-globe"></i><a href="https://www.nikhlesh.com"
+              target="_blank">www.nikhlesh.com</a></div>
+          <div class="fcontact-item"><i class="fa-solid fa-location-dot"></i><span>Mumbai, Maharashtra, India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NK Realty Consultants. All rights reserved.</p>
+      <p class="footer-rera">MahaRERA: A011182400687</p>
+    </div>
+  </footer>
+
+  <!-- ══ INQUIRY MODAL ══ -->
+  <div id="inquiry-overlay">
+    <div id="inquiry-modal">
+      <button class="inq-close" id="close-inquiry"><i class="fa-solid fa-xmark"></i></button>
+      <div class="inq-eyebrow"><i class="fa-solid fa-circle-dot fa-xs"></i> &nbsp;Get in Touch</div>
+      <h2 class="inq-title">Send an Enquiry</h2>
+      <form class="inq-form" onsubmit="return false">
+        <input type="text" class="inq-input" placeholder="Your Name" required>
+        <input type="email" class="inq-input" placeholder="Email Address" required>
+        <input type="tel" class="inq-input" placeholder="Contact Number" required>
+        <textarea class="inq-input inq-textarea" placeholder="Tell us about your requirement…"></textarea>
+        <button type="submit" class="inq-submit"><i class="fa-solid fa-paper-plane fa-xs"></i> Submit Enquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const lenis = new Lenis({ duration: 1.25, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smooth: true, smoothTouch: false });
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const cur = document.getElementById('cursor'), ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function tick() { rx += (mx - rx) * .17; ry += (my - ry) * .17; if (cur) { cur.style.left = mx + 'px'; cur.style.top = my + 'px'; } if (ring) { ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; } requestAnimationFrame(tick); })();
+
+    const hbg = document.getElementById('hamburger'), mNav = document.getElementById('mobile-nav');
+    hbg.addEventListener('click', () => { hbg.classList.toggle('open'); mNav.classList.toggle('open'); });
+    mNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hbg.classList.remove('open'); mNav.classList.remove('open'); }));
+
+    ScrollTrigger.create({ start: 'top -80', onEnter: () => navbar.classList.add('scrolled'), onLeaveBack: () => navbar.classList.remove('scrolled') });
+
+    gsap.timeline({ delay: .15 })
+      .from('.page-hero-eyebrow', { opacity: 0, y: 20, duration: .7, ease: 'power3.out' })
+      .from('#ph1', { opacity: 0, y: 40, duration: .9, ease: 'expo.out' }, '-=.3')
+      .from('#ph2', { opacity: 0, y: 20, duration: .7, ease: 'power2.out' }, '-=.5');
+
+    function reveal(el, vars) { gsap.to(el, { ...vars, opacity: 1, x: 0, y: 0, scale: 1, duration: vars.dur || .72, ease: vars.ease || 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' } }); }
+    document.querySelectorAll('.r-up').forEach((el, i) => reveal(el, { delay: (i % 3) * .08 }));
+    document.querySelectorAll('.r-left').forEach(el => reveal(el, {}));
+    document.querySelectorAll('.r-right').forEach(el => reveal(el, {}));
+
+    const overlay = document.getElementById('inquiry-overlay'), modal = document.getElementById('inquiry-modal');
+    function openInq() { overlay.style.pointerEvents = 'all'; overlay.classList.add('open'); document.body.style.overflow = 'hidden'; lenis.stop(); gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.out' }); gsap.fromTo(modal, { y: 36, scale: .95, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .45, ease: 'expo.out' }); }
+    function closeInq() { gsap.to(modal, { y: 24, scale: .96, opacity: 0, duration: .25, ease: 'power2.in' }); gsap.to(overlay, { opacity: 0, duration: .3, ease: 'power2.in', onComplete: () => { overlay.classList.remove('open'); overlay.style.pointerEvents = 'none'; document.body.style.overflow = ''; lenis.start(); } }); }
+    ['open-inquiry', 'open-inquiry-mob'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('click', e => { e.preventDefault(); openInq(); }); });
+    document.getElementById('close-inquiry').addEventListener('click', closeInq);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeInq(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeInq(); });
+  </script>
+</body>
+
+</html>

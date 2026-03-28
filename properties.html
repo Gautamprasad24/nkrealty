@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="watermark-logo.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="watermark-logo.png" sizes="16x16">
+
+  <!-- Apple touch icon for iOS devices -->
+  <link rel="apple-touch-icon" href="watermark-logo.png" sizes="180x180">
+  <title>Properties | NK Realty Consultants</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <style>
+    /* ══ TOKENS ══ */
+    :root {
+      --rose: #b76e79;
+      --rose-dark: #8f4f59;
+      --rose-light: #d4959f;
+      --rose-pale: #f5e8ea;
+      --charcoal: #0e0e1a;
+      --charcoal-2: #1a1a2e;
+      --warm-white: #faf8f6;
+      --sand: #e8e0d5;
+      --sand-dark: #c8bfb3;
+      --text-muted: #7a7a8a;
+      --gold: #c9a84c;
+      --px: clamp(20px, 5vw, 60px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    @media (hover:none) {
+      body {
+        cursor: auto;
+      }
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ══ CURSOR ══ */
+    #cursor,
+    #cursor-ring {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    #cursor {
+      width: 11px;
+      height: 11px;
+      background: var(--rose);
+      transition: width .3s, height .3s, background .3s;
+    }
+
+    #cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--rose);
+      opacity: .65;
+      transition: width .3s, height .3s;
+      z-index: 9998;
+    }
+
+    body:has(a:hover) #cursor,
+    body:has(button:hover) #cursor {
+      width: 18px;
+      height: 18px;
+      background: var(--rose-dark);
+    }
+
+    body:has(a:hover) #cursor-ring,
+    body:has(button:hover) #cursor-ring {
+      width: 52px;
+      height: 52px;
+      opacity: .35;
+    }
+
+    @media (max-width:1024px) {
+
+      #cursor,
+      #cursor-ring {
+        display: none;
+      }
+
+      body {
+        cursor: auto;
+      }
+    }
+
+    /* ══ NAVBAR ══ */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 500;
+      transition: background .4s, box-shadow .4s;
+    }
+
+    header.scrolled {
+      background: rgba(250, 248, 246, .96);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 var(--sand);
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
+      padding: 0 var(--px);
+    }
+
+    .logo-img-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 44px;
+      width: auto;
+      /* filter: brightness(0) invert(1); */
+      /* transition: filter .4s; */
+    }
+
+    header.scrolled .logo-img {
+      filter: none;
+    }
+
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    header.scrolled .logo-text {
+      color: var(--rose);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .desktop-nav a {
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .85);
+      text-decoration: none;
+      transition: color .25s;
+      position: relative;
+    }
+
+    .desktop-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--rose);
+      transition: width .3s;
+    }
+
+    .desktop-nav a:hover::after,
+    .desktop-nav a.active::after {
+      width: 100%;
+    }
+
+    header.scrolled .desktop-nav a {
+      color: var(--charcoal);
+    }
+
+    /* .desktop-nav a:hover,
+    .desktop-nav a.active {
+      color: var(--rose);
+    }
+
+    header.scrolled .desktop-nav a:hover,
+    header.scrolled .desktop-nav a.active {
+      color: var(--rose);
+    } */
+
+    .nav-cta {
+      padding: 9px 22px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, .5);
+      color: white;
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: transparent;
+      cursor: pointer;
+      transition: all .3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-cta:hover {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: white;
+    }
+
+    header.scrolled .nav-cta {
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    header.scrolled .nav-cta:hover {
+      background: var(--rose);
+      color: white;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: white;
+      border-radius: 2px;
+      transition: all .3s;
+      display: block;
+    }
+
+    header.scrolled .hamburger span {
+      background: var(--charcoal);
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      position: fixed;
+      top: 76px;
+      left: 0;
+      width: 100%;
+      background: rgba(250, 248, 246, .98);
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      padding: 0 var(--px);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .45s ease, padding .45s;
+      border-bottom: 1px solid transparent;
+      z-index: 499;
+    }
+
+    .mobile-nav.open {
+      max-height: 400px;
+      padding: 24px var(--px) 32px;
+      border-bottom-color: var(--sand);
+    }
+
+    .mobile-nav a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      text-decoration: none;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: color .2s;
+    }
+
+    .mobile-nav a:hover {
+      color: var(--rose);
+    }
+
+    .mobile-nav a:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-nav .mob-cta {
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 10px;
+      background: var(--rose);
+      color: white;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      transition: background .2s;
+    }
+
+    .mobile-nav .mob-cta:hover {
+      background: var(--rose-dark);
+      border-bottom: none;
+    }
+
+    @media (max-width:1024px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* ══ PAGE HERO ══ */
+    .page-hero {
+      position: relative;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      background: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1800&q=90') center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(14, 14, 26, .78) 0%, rgba(14, 14, 26, .4) 60%, rgba(183, 110, 121, .2) 100%);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 110px var(--px) 60px;
+      max-width: 1400px;
+      margin: auto;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .page-hero-left {}
+
+    .page-hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--rose-light);
+      margin-bottom: 14px;
+    }
+
+    .page-hero-eyebrow .line {
+      width: 36px;
+      height: 1px;
+      background: var(--rose-light);
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.8rem);
+      font-weight: 300;
+      color: white;
+      line-height: 1.1;
+    }
+
+    .page-hero h1 em {
+      font-style: italic;
+      color: var(--rose-light);
+    }
+
+    .page-hero p {
+      font-size: clamp(.82rem, 1.1vw, .95rem);
+      color: rgba(255, 255, 255, .55);
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .page-hero-right {
+      text-align: right;
+    }
+
+    .hero-count-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 600;
+      color: white;
+      line-height: 1;
+    }
+
+    .hero-count-lbl {
+      font-size: .72rem;
+      color: rgba(255, 255, 255, .42);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ══ ACTIVE FILTER TAGS ══ */
+    .active-filters-bar {
+      background: white;
+      border-bottom: 1px solid var(--sand);
+      padding: 10px var(--px);
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .active-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--rose-pale);
+      color: var(--rose);
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: .76rem;
+      font-weight: 500;
+    }
+
+    .active-tag button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--rose);
+      font-size: 14px;
+      line-height: 1;
+      padding: 0;
+      margin-left: 1px;
+    }
+
+    .clear-all-tag {
+      background: var(--sand);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: .76rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: background .2s, color .2s;
+    }
+
+    .clear-all-tag:hover {
+      background: var(--rose);
+      color: white;
+    }
+
+    /* ══ MAIN LAYOUT ══ */
+    .main-layout {
+      max-width: 1400px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 272px 1fr;
+      min-height: calc(100vh - 380px);
+    }
+
+    /* ══ FILTER SIDEBAR ══ */
+    .filter-sidebar {
+      border-right: 1px solid var(--sand);
+      position: sticky;
+      top: 76px;
+      height: calc(100vh - 76px);
+      overflow-y: auto;
+      padding: 28px 22px;
+      background: white;
+      overscroll-behavior: contain;
+    }
+
+    .filter-sidebar::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .filter-sidebar::-webkit-scrollbar-thumb {
+      background: var(--sand);
+      border-radius: 2px;
+    }
+
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .filter-header h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .clear-btn {
+      font-size: .72rem;
+      color: var(--rose);
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      background: none;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background .2s;
+    }
+
+    .clear-btn:hover {
+      background: var(--rose-pale);
+    }
+
+    .filter-group {
+      margin-bottom: 22px;
+    }
+
+    .filter-group-label {
+      font-size: .67rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-group-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--sand);
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1.5px solid var(--sand);
+      font-size: .8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .2s;
+      user-select: none;
+      background: white;
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill:hover {
+      border-color: var(--rose-light);
+      color: var(--rose);
+    }
+
+    .pill.checked {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: white;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: .85rem;
+      transition: background .15s;
+      user-select: none;
+    }
+
+    .check-item:hover {
+      background: var(--rose-pale);
+    }
+
+    .custom-check {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--sand);
+      border-radius: 4px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s;
+      background: white;
+    }
+
+    .check-item.checked .custom-check {
+      background: var(--rose);
+      border-color: var(--rose);
+    }
+
+    .check-item.checked .custom-check::after {
+      content: '✓';
+      color: white;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .check-item .cnt {
+      margin-left: auto;
+      font-size: .7rem;
+      color: var(--text-muted);
+      background: var(--sand);
+      padding: 1px 7px;
+      border-radius: 50px;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    /* ══ GRID AREA ══ */
+    .grid-area {
+      padding: 24px 28px 80px;
+    }
+
+    .sort-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .results-info {
+      font-size: .82rem;
+      color: var(--text-muted);
+    }
+
+    .results-info strong {
+      color: var(--charcoal);
+    }
+
+    .sort-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .sort-select {
+      border: 1.5px solid var(--sand);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem;
+      color: var(--charcoal);
+      background: white;
+      cursor: pointer;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .sort-select:focus {
+      border-color: var(--rose);
+    }
+
+    .view-toggle {
+      display: flex;
+      gap: 3px;
+    }
+
+    .view-btn {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--sand);
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: all .2s;
+    }
+
+    .view-btn.active,
+    .view-btn:hover {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: white;
+    }
+
+    /* ══ PROPERTY GRID ══ */
+    #property-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    #property-list.list-view {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    /* ══ CARD ══ */
+    .property-card {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--sand);
+      cursor: pointer;
+      transition: box-shadow .3s, transform .3s;
+    }
+
+    .property-card:hover {
+      box-shadow: 0 18px 48px rgba(183, 110, 121, .14);
+      transform: translateY(-4px);
+    }
+
+    .card-img {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s;
+      display: block;
+    }
+
+    .property-card:hover .card-img img {
+      transform: scale(1.06);
+    }
+
+    .badge {
+      position: absolute;
+      top: 11px;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: .66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bl {
+      left: 11px;
+    }
+
+    .bl2 {
+      left: 68px;
+    }
+
+    .b-buy {
+      background: var(--charcoal-2);
+      color: white;
+    }
+
+    .b-rent {
+      background: #2d6a4f;
+      color: white;
+    }
+
+    .b-sell {
+      background: var(--rose);
+      color: white;
+    }
+
+    .b-res {
+      background: rgba(255, 255, 255, .92);
+      color: #5e4b8b;
+      border: 1px solid #d9d0ec;
+    }
+
+    .b-comm {
+      background: rgba(255, 255, 255, .92);
+      color: #1a6b5a;
+      border: 1px solid #b7ddd5;
+    }
+
+    .b-new {
+      background: var(--gold);
+      color: white;
+    }
+
+    .card-wish {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      width: 30px;
+      height: 30px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+      transition: transform .2s;
+    }
+
+    .card-wish:hover {
+      transform: scale(1.18);
+    }
+
+    .card-wish i {
+      color: var(--text-muted);
+      transition: color .2s;
+    }
+
+    .card-wish.wishlisted i {
+      color: #e74c3c;
+    }
+
+    .card-body {
+      padding: 14px 16px 16px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .card-loc {
+      font-size: .76rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-price {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .card-price .amount {
+      font-size: .98rem;
+      font-weight: 700;
+      color: var(--rose);
+      white-space: nowrap;
+    }
+
+    .card-price .sub {
+      font-size: .68rem;
+      color: var(--text-muted);
+    }
+
+    .card-specs {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--sand);
+      font-size: .76rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .spec-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .spec-item i {
+      font-size: .72rem;
+      color: var(--rose-light);
+    }
+
+    .card-dev {
+      font-size: .71rem;
+      color: var(--text-muted);
+      margin-top: 7px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-dev i {
+      color: var(--rose);
+      font-size: .62rem;
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .btn-view {
+      flex: 1;
+      padding: 9px;
+      border-radius: 9px;
+      background: var(--charcoal);
+      color: white;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      position: relative;
+      overflow: hidden;
+      transition: background .25s, transform .15s;
+    }
+
+    .btn-view::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, .22) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      transition: left .5s ease;
+    }
+
+    .btn-view:hover {
+      background: var(--rose);
+      transform: translateY(-1px);
+    }
+
+    .btn-view:hover::before {
+      left: 140%;
+    }
+
+    .btn-call {
+      padding: 9px 13px;
+      border-radius: 9px;
+      border: 1.5px solid var(--sand);
+      background: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--charcoal);
+      transition: all .2s;
+      white-space: nowrap;
+    }
+
+    .btn-call:hover {
+      border-color: #2d6a4f;
+      color: #2d6a4f;
+      background: #f0faf5;
+    }
+
+    /* LIST VIEW */
+    #property-list.list-view .property-card {
+      display: flex;
+      flex-direction: row;
+    }
+
+    #property-list.list-view .card-img {
+      width: 240px;
+      min-width: 240px;
+      height: auto;
+      min-height: 190px;
+    }
+
+    #property-list.list-view .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px;
+    }
+
+    /* NO RESULTS */
+    #no-results {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 80px 20px;
+      display: none;
+    }
+
+    #no-results.show {
+      display: block;
+    }
+
+    #no-results i {
+      font-size: 2.5rem;
+      color: var(--sand-dark);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    #no-results h3 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    #no-results p {
+      color: var(--text-muted);
+      font-size: .88rem;
+    }
+
+    /* ══ INQUIRY MODAL ══ */
+    #inquiry-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(14, 14, 26, .7);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #inquiry-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    #inquiry-modal {
+      background: white;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: clamp(28px, 5vw, 44px) clamp(24px, 4vw, 40px);
+      position: relative;
+      transform: translateY(32px) scale(.96);
+    }
+
+    #inquiry-overlay.open #inquiry-modal {
+      transform: none;
+    }
+
+    .inq-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--warm-white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--charcoal);
+      transition: background .2s, transform .2s;
+    }
+
+    .inq-close:hover {
+      background: var(--rose);
+      color: white;
+      transform: rotate(90deg);
+    }
+
+    .inq-eyebrow {
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 6px;
+    }
+
+    .inq-title {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 24px;
+    }
+
+    .inq-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .inq-input {
+      border: 1.5px solid var(--sand);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+    }
+
+    .inq-input:focus {
+      border-color: var(--rose);
+    }
+
+    .inq-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .inq-textarea {
+      resize: none;
+      min-height: 90px;
+    }
+
+    .inq-submit {
+      padding: 12px;
+      border-radius: 9px;
+      background: var(--rose);
+      color: white;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .inq-submit:hover {
+      background: var(--rose-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ══ FOOTER ══ */
+    footer {
+      background: var(--charcoal);
+      padding: clamp(50px, 7vw, 80px) 0 0;
+    }
+
+    .footer-grid {
+      max-width: 1400px;
+      margin: auto;
+      padding: 0 var(--px) clamp(40px, 5vw, 60px);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: clamp(28px, 5vw, 60px);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .footer-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .footer-logo-img {
+      height: 38px;
+      width: auto;
+      filter: brightness(0) invert(1);
+      opacity: .85;
+    }
+
+    .footer-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: white;
+      display: none;
+    }
+
+    .footer-about {
+      font-size: .84rem;
+      color: rgba(255, 255, 255, .38);
+      line-height: 1.75;
+      margin-bottom: 26px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 8px;
+    }
+
+    .fsocial {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .14);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .45);
+      font-size: .78rem;
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .fsocial:hover {
+      border-color: var(--rose);
+      background: var(--rose);
+      color: white;
+    }
+
+    .footer-col h4 {
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .36);
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-links a {
+      font-size: .86rem;
+      color: rgba(255, 255, 255, .5);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--rose);
+    }
+
+    .footer-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .fcontact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: .82rem;
+      color: rgba(255, 255, 255, .46);
+    }
+
+    .fcontact-item i {
+      color: var(--rose);
+      margin-top: 2px;
+      font-size: .76rem;
+      width: 13px;
+      flex-shrink: 0;
+    }
+
+    .fcontact-item a {
+      color: rgba(255, 255, 255, .5);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .fcontact-item a:hover {
+      color: var(--rose);
+    }
+
+    .footer-bottom {
+      max-width: 1400px;
+      margin: auto;
+      padding: clamp(16px, 2.5vw, 24px) var(--px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-bottom p {
+      font-size: .78rem;
+      color: rgba(255, 255, 255, .25);
+    }
+
+    .footer-rera {
+      font-size: .73rem;
+      color: rgba(255, 255, 255, .22);
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width:1100px) {
+      #property-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width:960px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--sand);
+      }
+    }
+
+    @media (max-width:700px) {
+      #property-list {
+        grid-template-columns: 1fr;
+      }
+
+      #property-list.list-view .property-card {
+        flex-direction: column;
+      }
+
+      #property-list.list-view .card-img {
+        width: 100%;
+        min-width: unset;
+        height: 200px;
+        min-height: unset;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width:480px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* ========================= */
+    /* CONTAINER FIX (IMPORTANT) */
+    /* ========================= */
+    .section-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 var(--px);
+    }
+
+    /* ========================= */
+    /* SECTION */
+    /* ========================= */
+    .select-section {
+      padding: clamp(60px, 10vw, 120px) 0;
+      background: var(--charcoal);
+    }
+
+    /* ========================= */
+    /* GRID */
+    /* ========================= */
+    .select-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(60px, 8vw, 100px);
+      align-items: center;
+    }
+
+    /* ========================= */
+    /* LEFT */
+    /* ========================= */
+    .select-left {
+      max-width: 520px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--rose-light);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.3;
+      color: white;
+    }
+
+    .section-title em {
+      color: var(--rose-light);
+      font-style: italic;
+    }
+
+    .select-desc {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.7;
+    }
+
+    /* ========================= */
+    /* RIGHT CARDS */
+    /* ========================= */
+    .select-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    /* CARD */
+    .select-card {
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(183, 110, 121, 0.2);
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.3s ease;
+    }
+
+    /* ICON */
+    .select-card i {
+      font-size: 1.2rem;
+      color: var(--rose-light);
+      background: rgba(183, 110, 121, 0.15);
+      padding: 10px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    /* TEXT */
+    .select-card h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    /* HOVER */
+    .select-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--rose);
+      box-shadow: 0 15px 40px rgba(183, 110, 121, 0.2);
+    }
+
+    /* LAST CARD FULL WIDTH */
+    .select-card:nth-child(5) {
+      grid-column: span 2;
+    }
+
+    /* ========================= */
+    /* RESPONSIVE */
+    /* ========================= */
+    @media (max-width: 1024px) {
+      .select-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .select-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .select-card:nth-child(5) {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ══ NAVBAR ══ -->
+  <header id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo-img-wrap">
+        <img src="assets/images/watermark-logo.png" alt="NK Realty Logo" class="logo-img">
+        <span class="logo-text">NK Realty</span>
+      </a>
+      <nav class="desktop-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="properties.html" class="active">Properties</a>
+        <a href="services.html">Services</a>
+        <a href="Knowledge.html">Knowledge Center </a>
+
+        <a href="contact.html">Contact</a>
+        <a href="#" class="nav-cta" id="open-inquiry"><i class="fa-solid fa-paper-plane fa-xs"></i> Enquire</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home <i class="fa-solid fa-chevron-right fa-xs" style="color:var(--text-muted)"></i></a>
+    <a href="about.html">About Us<i class="fa-solid fa-chevron-right fa-xs" style="color:var(--text-muted)"></i></a>
+    <a href="properties.html">Properties <i class="fa-solid fa-chevron-right fa-xs"
+        style="color:var(--text-muted)"></i></a>
+    <a href="services.html">Services <i class="fa-solid fa-chevron-right fa-xs" style="color:var(--text-muted)"></i></a>
+    <a href="knowledge.html">Knowledge Center <i class="fa-solid fa-chevron-right fa-xs"
+        style="color:var(--text-muted)"></i></a>
+
+    <a href="contact.html">Contact <i class="fa-solid fa-chevron-right fa-xs" style="color:var(--text-muted)"></i></a>
+    <a href="#" class="mob-cta" id="open-inquiry-mob"><i class="fa-solid fa-paper-plane fa-xs"></i> &nbsp;Send an
+      Enquiry</a>
+  </div>
+
+  <!-- ══ PAGE HERO ══ -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-hero-left">
+        <div class="page-hero-eyebrow"><span class="line"></span>Mumbai Real Estate<span class="line"></span></div>
+        <h1 id="ph1">Explore <em>Premium</em> Properties</h1>
+        <p id="ph2"><i class="fa-solid fa-location-dot" style="color:var(--rose-light)"></i> &nbsp;Residential &amp;
+          commercial across Mumbai's finest neighbourhoods</p>
+      </div>
+      <div class="page-hero-right" id="hero-count-wrap">
+        <div class="hero-count-num" id="results-num">20</div>
+        <div class="hero-count-lbl">Properties Found</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ACTIVE FILTER TAGS ══ -->
+  <div class="active-filters-bar" id="active-filters"></div>
+
+  <!-- ══ MAIN LAYOUT ══ -->
+  <div class="main-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="filter-sidebar">
+      <div class="filter-header">
+        <h3>Filters</h3>
+        <button class="clear-btn" id="clear-all-btn"><i class="fa-solid fa-xmark fa-xs"></i> Clear All</button>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-label">Property For</div>
+        <div class="pill-group" id="for-pills"></div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-label">Property Type</div>
+        <div id="type-checks"></div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-label">Category</div>
+        <div id="category-checks"></div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-label">Location</div>
+        <div id="location-checks"></div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-label">Developer</div>
+        <div id="developer-checks"></div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-label">Budget</div>
+        <div id="budget-checks"></div>
+      </div>
+    </aside>
+
+    <!-- GRID AREA -->
+    <div class="grid-area">
+      <div class="sort-bar">
+        <div class="results-info">Showing <strong id="showing-count">20</strong> results</div>
+        <div class="sort-controls">
+          <select class="sort-select" id="sort-select">
+            <option value="">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="area-desc">Area: Largest First</option>
+            <option value="newest">New Launch First</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" id="grid-btn" title="Grid view"><i class="fa-solid fa-grip"></i></button>
+            <button class="view-btn" id="list-btn" title="List view"><i class="fa-solid fa-list"></i></button>
+          </div>
+        </div>
+      </div>
+      <div id="property-list">
+        <div id="no-results">
+          <i class="fa-regular fa-building"></i>
+          <h3>No properties found</h3>
+          <p>Try adjusting your filters to see more results.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="select-section">
+    <div class="section-inner select-grid">
+
+      <!-- LEFT CONTENT -->
+      <div class="select-left">
+        <div class="section-eyebrow">
+          <span class="dot"></span> How We Select Properties
+        </div>
+
+        <h2 class="section-title">
+          Smart Evaluation for <em>Better Investments</em>
+        </h2>
+
+        <p class="select-desc">
+          Every property we recommend is carefully evaluated using a structured framework
+          to ensure long-term growth, stability, and security for your investment.
+        </p>
+      </div>
+
+      <!-- RIGHT CARDS -->
+      <div class="select-cards">
+
+        <div class="select-card">
+          <i class="fa-solid fa-location-dot"></i>
+          <h4>Location Potential</h4>
+        </div>
+
+        <div class="select-card">
+          <i class="fa-solid fa-chart-line"></i>
+          <h4>ROI (Return on Investment)</h4>
+        </div>
+
+        <div class="select-card">
+          <i class="fa-solid fa-coins"></i>
+          <h4>Rental Yield</h4>
+        </div>
+
+        <div class="select-card">
+          <i class="fa-solid fa-scale-balanced"></i>
+          <h4>Legal Clarity</h4>
+        </div>
+
+        <div class="select-card">
+          <i class="fa-solid fa-arrow-trend-up"></i>
+          <h4>Future Resale Value</h4>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-wrap">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Good_Food_Display_-_NCI_Visuals_Online.jpg/1px-Good_Food_Display_-_NCI_Visuals_Online.jpg"
+            alt="NK Realty Logo" class="footer-logo-img"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="footer-logo-text" style="display:none">NK Realty</span>
+        </div>
+        <p class="footer-about">NK Realty Consultants specialises in premium residential and commercial real estate
+          advisory across Mumbai — built on transparency, trust, and long-term value creation.</p>
+        <div class="footer-socials">
+          <a href="https://facebook.com" target="_blank" class="fsocial"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" class="fsocial"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com" target="_blank" class="fsocial"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://wa.me/918181039039" target="_blank" class="fsocial"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="properties.html">Properties</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Property Types</h4>
+        <div class="footer-links">
+          <a href="properties.html">Residential</a>
+          <a href="properties.html">Commercial</a>
+          <a href="properties.html">New Launch</a>
+          <a href="properties.html">Resale</a>
+          <a href="properties.html">Rental</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-list">
+          <div class="fcontact-item"><i class="fa-solid fa-phone"></i><a href="tel:+918181039039">+91 81810 39039</a>
+          </div>
+          <div class="fcontact-item"><i class="fa-solid fa-envelope"></i><a
+              href="mailto:nkrealtyconsultants@gmail.com">nkrealtyconsultants@gmail.com</a></div>
+          <div class="fcontact-item"><i class="fa-solid fa-globe"></i><a href="https://www.nikhlesh.com"
+              target="_blank">www.nikhlesh.com</a></div>
+          <div class="fcontact-item"><i class="fa-solid fa-location-dot"></i><span>Mumbai, Maharashtra, India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NK Realty Consultants. All rights reserved.</p>
+      <p class="footer-rera">MahaRERA: A011182400687</p>
+    </div>
+  </footer>
+
+  <!-- ══ INQUIRY MODAL ══ -->
+  <div id="inquiry-overlay">
+    <div id="inquiry-modal">
+      <button class="inq-close" id="close-inquiry"><i class="fa-solid fa-xmark"></i></button>
+      <div class="inq-eyebrow"><i class="fa-solid fa-circle-dot fa-xs"></i> &nbsp;Get in Touch</div>
+      <h2 class="inq-title">Send an Enquiry</h2>
+      <form class="inq-form" onsubmit="return false">
+        <input type="text" class="inq-input" placeholder="Your Name" required>
+        <input type="email" class="inq-input" placeholder="Email Address" required>
+        <input type="tel" class="inq-input" placeholder="Contact Number" required>
+        <textarea class="inq-input inq-textarea" placeholder="Tell us about your requirement…"></textarea>
+        <button type="submit" class="inq-submit"><i class="fa-solid fa-paper-plane fa-xs"></i> Submit Enquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ══════════════════════════════════════════════
+    //  PROPERTY DATA
+    // ══════════════════════════════════════════════
+    // const PROPERTIES = [
+    //   { id: 1, title: "Imperial Heights", location: "Andheri West", type: "Residential", category: "New", for: "Buy", location_area: "Andheri", developer: "Oberoi", budget: "3Cr+", price_raw: 35000000, price_display: "₹3.5 Cr+", price_sub: "On Request", phone: "9820001111", specs: { config: "4 BHK", area: "3200 sq.ft." }, description: "Imperial Heights is a landmark luxury residential tower in Andheri West by Oberoi Realty. Offering panoramic city views from the 24th floor, this meticulously designed 4 BHK home blends sophistication with comfort. The project features world-class amenities, premium fittings, and is minutes from the business hub.", amenities: [{ icon: "fa-shield-halved", label: "24/7 Security" }, { icon: "fa-person-swimming", label: "Infinity Pool" }, { icon: "fa-dumbbell", label: "Gymnasium" }, { icon: "fa-car", label: "3 Car Parking" }, { icon: "fa-spa", label: "Spa & Sauna" }, { icon: "fa-tree", label: "Landscaped Garden" }, { icon: "fa-elevator", label: "High-Speed Lift" }, { icon: "fa-bolt", label: "DG Power Backup" }, { icon: "fa-wifi", label: "Fiber Internet" }], image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80", images: ["https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80", "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80", "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=800&q=80"] }
+
+
+    // ];
+
+    const PROPERTIES = [
+      {
+        id: 1,
+        title: "Kalpataru Advay",
+        location: "Borivali West",
+        location_area: "Borivali",
+        type: "Residential",
+        category: "New Launch",
+        for: "Buy",
+        developer: "Kalpataru Group",
+        budget: "4.99Cr+",
+        price_raw: 29900000,
+        price_display: "₹4.99 Cr+",
+        price_sub: "3 BHK onwards",
+        phone: "9820001111",
+        specs: { config: " 3 , 4 BHK & 3+3 Jodi", area: "1191 – 2282 sq.ft." },
+        possession: "Dec 2028",
+        rera: "P51800077381",
+        description: "Kalpataru Advay is a landmark luxury gated community spread across 6 acres in Borivali West. 4 towers with 43 floors each. Features 30+ amenities including cricket pitch, pickleball court, yoga lawn, forest trail, and a podium clubhouse. Close to New Link Road and upcoming Metro connectivity.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "24/7 Security" },
+          { icon: "fa-person-swimming", label: "Swimming Pool" },
+          { icon: "fa-dumbbell", label: "Gymnasium" },
+          { icon: "fa-leaf", label: "Forest Trail" },
+          { icon: "fa-futbol", label: "Cricket Pitch" },
+          { icon: "fa-spa", label: "Yoga Lawn" },
+          { icon: "fa-tree", label: "Butterfly Garden" },
+          { icon: "fa-bolt", label: "DG Power Backup" },
+        ],
+        image: "assets/images/Projects/Kalpatru_advay/kalpatru advay.jpg",
+        images: ["assets/images/Projects/Kalpatru_advay/Top_view_kalpatru.webp", "assets/images/Projects/Kalpatru_advay/aminties1.webp", "assets/images/Projects/Kalpatru_advay/aminties2.webp"]
+      },
+      {
+        id: 2,
+        title: "Shreeji Fiora",
+        location: "Borivali West",
+        location_area: "Borivali",
+        type: "Residential",
+        category: "New Launch",
+        for: "Buy",
+        developer: "Shreeji Sharan Group",
+        budget: "1.1Cr+",
+        price_raw: 11000000,
+        price_display: "₹1.1 Cr+",
+        price_sub: "4 BHK onwards",
+        phone: "9820002222",
+        specs: { config: "4 & 5 BHK", area: "450 – 1300 sq.ft." },
+        possession: "Dec 2027",
+        rera: "P51800055480",
+        description: "Shreeji Fiora by Shreeji Sharan Group is a premium residential tower in the heart of Borivali West (Dev Nagar). Offers spacious 4 & 5 BHK homes at competitive prices. 35-floor single tower with 204 units. Known for quality construction, modern community living, and seamless connectivity to WEH.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "24/7 Security" },
+          { icon: "fa-person-swimming", label: "Swimming Pool" },
+          { icon: "fa-dumbbell", label: "Gymnasium" },
+          { icon: "fa-tree", label: "Landscaped Garden" },
+          { icon: "fa-bolt", label: "Power Backup" },
+          { icon: "fa-elevator", label: "High-Speed Lift" },
+        ],
+        image: "assets/images/Projects/Shreeji_Fiora/Shreeji_fiora.png",
+      },
+      {
+        id: 3,
+        title: "Friends Business Bay",
+        location: "Borivali West",
+        location_area: "Borivali",
+        type: "Commercial",
+        category: "Ready / Partial",
+        for: "Buy",
+        developer: "Paresh Asher",
+        budget: "48L+",
+        price_raw: 4800000,
+        price_display: "₹48 L+",
+        price_sub: "Office Space",
+        phone: "9820003333",
+        specs: { config: "Office Spaces", area: "105 – 792 sq.ft." },
+        possession: "Jun 2024",
+        rera: "P51800032263",
+        description: "Friends Business Bay is a premium commercial tower on Lokmanya Tilak Road, Borivali West. Strategically located 0.75 km from Borivali Railway Station, near Don Bosco Metro. Ideal for startups and established businesses. Features 115 office units with CCTV, power backup, lifts, and fire safety systems.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "24/7 Security" },
+          { icon: "fa-video", label: "CCTV Surveillance" },
+          { icon: "fa-bolt", label: "Power Backup" },
+          { icon: "fa-elevator", label: "Passenger Lifts" },
+          { icon: "fa-fire-extinguisher", label: "Fire Safety" },
+          { icon: "fa-car", label: "Car Parking" },
+        ],
+        image: "assets/images/Projects/Friends_Business_Bay/Friends Business Bay.webp",
+      },
+      {
+        id: 4,
+        title: "Lodha Altus",
+        location: "Borivali West",
+        location_area: "Borivali",
+        type: "Residential",
+        category: "New Launch",
+        for: "Buy",
+        developer: "Lodha Group",
+        budget: "4.7Cr+",
+        price_raw: 47000000,
+        price_display: "₹4.70 Cr+",
+        price_sub: "3 BHK onwards",
+        phone: "9820004444",
+        specs: { config: "3 & 4 BHK", area: "1086 – 1713 sq.ft." },
+        possession: "Apr 2028",
+        rera: "P51800077358",
+        description: "Lodha Altus is a prestigious luxury development by the Lodha Group in Sai Baba Nagar, Borivali West. Spread over 7.5 acres with 2 towers of 40 floors each and 250 exclusive units. Art Deco inspired architecture with full-height windows, open-air sundecks, imported marble flooring, and panoramic city views. Tallest tower in the Western Suburbs.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "5-Tier Security" },
+          { icon: "fa-person-swimming", label: "Swimming Pool" },
+          { icon: "fa-dumbbell", label: "World-Class Gym" },
+          { icon: "fa-spa", label: "Spa & Café" },
+          { icon: "fa-tree", label: "Landscaped Gardens" },
+          { icon: "fa-child", label: "KidzFun Zone" },
+          { icon: "fa-futbol", label: "Cricket Pitch" },
+          { icon: "fa-bolt", label: "DG Power Backup" },
+        ],
+        image: "assets/images/Projects/Lodha_Altus/lodha_altus.jpg",
+      },
+      {
+        id: 5,
+        title: "H Rishabraj Phoenix",
+        location: "Borivali West",
+        location_area: "Borivali",
+        type: "Residential",
+        category: "Under Construction",
+        for: "Buy",
+        developer: "H Rishabraj Realty",
+        budget: "3.06Cr+",
+        price_raw: 30600000,
+        price_display: "₹3.06 Cr+",
+        price_sub: "3 BHK onwards",
+        phone: "9820005555",
+        specs: { config: "3, 4, 5 BHK + Duplex", area: "849 – 5213 sq.ft." },
+        possession: "Feb 2027",
+        rera: "P51800033878",
+        description: "Rishabraj Phoenix is a 34-storey architectural marvel in Devidas Lane (LIC Colony), Borivali West. A standalone tower with 53 premium units including Jodi flats and penthouses. No-beam design maximises space and ventilation. Features grand lobby, Miyawaki garden, sky lounge, and 25+ resort-style amenities. 0.75 km from Eksar Metro Station.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "24/7 Security" },
+          { icon: "fa-person-swimming", label: "Swimming Pool" },
+          { icon: "fa-dumbbell", label: "Gymnasium" },
+          { icon: "fa-spa", label: "Spa & Steam" },
+          { icon: "fa-seedling", label: "Miyawaki Garden" },
+          { icon: "fa-cloud", label: "Sky Lounge" },
+          { icon: "fa-gamepad", label: "Indoor Games" },
+          { icon: "fa-bolt", label: "Power Backup" },
+        ],
+        image: "assets/images/Projects/H_Rishabraj_Pheonix/H_Rishabraj_pheonix.webp",
+      },
+      {
+        id: 6,
+        title: "Oberoi Sky City",
+        location: "Borivali East",
+        location_area: "Borivali",
+        type: "Residential",
+        category: "Ready / Partial",
+        for: "Buy",
+        developer: "Oberoi Realty",
+        budget: "4.15Cr+",
+        price_raw: 41500000,
+        price_display: "₹4.15 Cr+",
+        price_sub: "3 BHK onwards",
+        phone: "9820006666",
+        specs: { config: "3 BHK & Duplex", area: "1030 – 2527 sq.ft." },
+        possession: "Dec 2027",
+        rera: "P51800003582 / 18404 / 47575",
+        description: "Oberoi Sky City is an iconic integrated township spread across 25 acres in Borivali East, right on the Western Express Highway. Features 7 towers of up to 61 floors with 2,324 premium units. Part of a master plan including Sky City Mall and an upcoming Mumbai Marriott Hotel. Stunning views of Sanjay Gandhi National Park.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "24/7 Security" },
+          { icon: "fa-person-swimming", label: "Infinity Pool" },
+          { icon: "fa-dumbbell", label: "Gymnasium" },
+          { icon: "fa-tennis-ball", label: "Tennis Court" },
+          { icon: "fa-film", label: "Mini Theatre" },
+          { icon: "fa-spa", label: "Spa & Yoga" },
+          { icon: "fa-rock", label: "Rock Climbing" },
+          { icon: "fa-tree", label: "Landscaped Garden" },
+        ],
+        image: "assets/images/Projects/Oberoi_skycity/Oberoi SkyCity.webp",
+      },
+      {
+        id: 7,
+        title: "Chandak Greenairy",
+        location: "Borivali East",
+        location_area: "Borivali",
+        type: "Residential",
+        category: "Under Construction",
+        for: "Buy",
+        developer: "Chandak Group",
+        budget: "87L+",
+        price_raw: 8700000,
+        price_display: "₹87 L+",
+        price_sub: "1 BHK onwards",
+        phone: "9820007777",
+        specs: { config: "1 & 2 BHK", area: "418 – 650 sq.ft." },
+        possession: "Jun 2028",
+        rera: "P51800035093",
+        description: "Chandak Greenairy is a serene gated community in Magathane, Borivali East, overlooking Sanjay Gandhi National Park. 2 towers of 55 floors with 790 units. Just 0.1 km from Western Express Highway and steps from Magathane Metro Station. Ideal for nature lovers seeking a blend of greenery and urban convenience.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "24/7 Security" },
+          { icon: "fa-person-swimming", label: "Swimming Pool" },
+          { icon: "fa-dumbbell", label: "Gymnasium" },
+          { icon: "fa-tree", label: "Lush Greenery" },
+          { icon: "fa-basketball", label: "Basketball Court" },
+          { icon: "fa-child", label: "Kids Play Area" },
+        ],
+        image: "assets/images/Projects/Chandak_GreenAiry/Chandak_GreenAiry_Building.jpg",
+      },
+      {
+        id: 8,
+        title: "CCI Rivali Park",
+        location: "Borivali East",
+        location_area: "Borivali",
+        type: "Residential",
+        category: "Ready / Partial",
+        for: "Buy",
+        developer: "CCI Projects",
+        budget: "1.75Cr+",
+        price_raw: 17500000,
+        price_display: "₹1.75 Cr+",
+        price_sub: "1 BHK onwards",
+        phone: "9820008888",
+        specs: { config: "1, 2 & 3 BHK", area: "417 – 1100 sq.ft." },
+        possession: "Partially Ready",
+        rera: "P51800002287",
+        description: "CCI Rivali Park by G Corp / CCI Projects is a premium riverside residential development on Western Express Highway, Borivali East. Multiple phases including Stargaze, Moonrise & Wintergreen. 42-floor tower with 708 units. Pool, gym, jogging track, mini theatre, spa & sauna. Directly connected to Metro, WEH and Dattapada Road.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "24/7 Security" },
+          { icon: "fa-person-swimming", label: "Swimming Pool" },
+          { icon: "fa-dumbbell", label: "Gymnasium" },
+          { icon: "fa-film", label: "Mini Theatre" },
+          { icon: "fa-spa", label: "Spa & Sauna" },
+          { icon: "fa-running", label: "Jogging Track" },
+          { icon: "fa-bolt", label: "Power Backup" },
+          { icon: "fa-wifi", label: "Fiber Internet" },
+        ],
+        image: "assets/images/Projects/CCI_Rivali_Park/1.jpg",
+      },
+      {
+        id: 9,
+        title: "Godrej Reserve",
+        location: "Kandivali East",
+        location_area: "Kandivali",
+        type: "Residential",
+        category: "Under Construction",
+        for: "Buy",
+        developer: "Godrej Properties",
+        budget: "2.43Cr+",
+        price_raw: 24300000,
+        price_display: "₹2.43 Cr+",
+        price_sub: "2 BHK onwards",
+        phone: "9820009999",
+        specs: { config: "2, 3 & 4 BHK", area: "700 – 2047 sq.ft." },
+        possession: "Jun 2030",
+        rera: "P51800054703",
+        description: "Godrej Reserve is a resort-inspired luxury township spread across 18.5 acres in Kandivali East, on Akurli Road. 5 towers with 6 acres of open podium spaces across 2 levels. Tropical rainforest landscaping, resort-style amenities, and stunning views. 2-min drive to Kandivali Station and Akurli Metro. Next to Growel's 101 Mall.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "24/7 Security" },
+          { icon: "fa-person-swimming", label: "Swimming Pool" },
+          { icon: "fa-dumbbell", label: "Gymnasium" },
+          { icon: "fa-spa", label: "Spa & Salon" },
+          { icon: "fa-film", label: "Theatre Room" },
+          { icon: "fa-tree", label: "Tropical Forest" },
+          { icon: "fa-running", label: "Jogging Track" },
+          { icon: "fa-bolt", label: "Power Backup" },
+        ],
+        image: "assets/images/Projects/Godrej_Reserve/Godrej_Reserve.webp",
+      },
+      {
+        id: 10,
+        title: "Dimples 73 East",
+        location: "Kandivali West",
+        location_area: "Kandivali",
+        type: "Residential",
+        category: "Ready / Nearing Possession",
+        for: "Buy",
+        developer: "Dimples Group",
+        budget: "2.58Cr+",
+        price_raw: 25800000,
+        price_display: "₹2.58 Cr+",
+        price_sub: "2 BHK onwards",
+        phone: "9820010101",
+        specs: { config: "2, 3.5 & 4 BHK", area: "818 – 1462 sq.ft." },
+        possession: "Dec 2025",
+        rera: "P51800015343",
+        description: "Dimples 73 East is a luxury high-rise on MG Road, Kandivali West — one of the tallest in the vicinity. G+9P+40 floors with 166 premium apartments. Every unit features double master bedrooms with private sundecks. 0.25 km from New Link Road and steps from Dahanukarwadi Metro. Stunning city views from upper floors.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "24/7 Security" },
+          { icon: "fa-person-swimming", label: "Swimming Pool" },
+          { icon: "fa-dumbbell", label: "Gymnasium" },
+          { icon: "fa-sun", label: "Private Sundeck" },
+          { icon: "fa-tree", label: "Landscaped Garden" },
+          { icon: "fa-bolt", label: "Power Backup" },
+        ],
+        image: "assets/images/Projects/Dimple_73_East/Dimple_73_East.png",
+      },
+      {
+        id: 11,
+        title: "Jaswanti Jewel",
+        location: "Kandivali West",
+        location_area: "Kandivali",
+        type: "Residential",
+        category: "Under Construction",
+        for: "Buy",
+        developer: "Ashray Group",
+        budget: "2.25Cr+",
+        price_raw: 22500000,
+        price_display: "₹2.25 Cr+",
+        price_sub: "2 BHK onwards",
+        phone: "9820011111",
+        specs: { config: "2, 3, 4 & 5 BHK", area: "726 – 1747 sq.ft." },
+        possession: "Dec 2026",
+        rera: "P51800048817",
+        description: "Jaswanti Jewel is an exclusive G+37 storey tower on Chhatrapati Shivaji Road, off MG Road, Kandivali West. 123 premium units with sky clubhouse on the 37th floor featuring infinity pool, yoga studio, spa, and automated car parking tower. Zen garden, open-air theatre, and EV charging points. Steps from Dahanukarwadi Metro.",
+        amenities: [
+          { icon: "fa-person-swimming", label: "Infinity Pool" },
+          { icon: "fa-spa", label: "Spa & Salon" },
+          { icon: "fa-dumbbell", label: "Global Gym" },
+          { icon: "fa-car", label: "Auto Car Parking" },
+          { icon: "fa-seedling", label: "Zen Garden" },
+          { icon: "fa-film", label: "Open-Air Theatre" },
+          { icon: "fa-charging-station", label: "EV Charging" },
+          { icon: "fa-shield-halved", label: "3-Tier Security" },
+        ],
+        image: "assets/images/Projects/Jaswanti_Jewel/jaswanti_jewel.webp",
+      },
+      {
+        id: 12,
+        title: "Shreeji Skyrise",
+        location: "Kandivali West",
+        location_area: "Kandivali",
+        type: "Residential",
+        category: "Under Construction",
+        for: "Buy",
+        developer: "Shreeji Sharan Group",
+        budget: "1.7Cr+",
+        price_raw: 17000000,
+        price_display: "₹1.7 Cr+",
+        price_sub: "2 BHK onwards",
+        phone: "9820012121",
+        specs: { config: "2, 3 & 4 BHK", area: "715 – 1500 sq.ft." },
+        possession: "On Request",
+        rera: "On Request",
+        description: "Shreeji Skyrise is a 58-storey landmark on SV Road, Kandivali West — directly opposite the Kandivali Fire Station and just 300 metres from Kandivali Railway Station. Offers luxury 2 & 3 BHK apartments with private sundecks. Sweeping city views, premium finishes, and top-tier amenities by the trusted Shreeji Sharan Group.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "24/7 Security" },
+          { icon: "fa-person-swimming", label: "Swimming Pool" },
+          { icon: "fa-dumbbell", label: "Gymnasium" },
+          { icon: "fa-sun", label: "Private Sundeck" },
+          { icon: "fa-tree", label: "Landscaped Garden" },
+          { icon: "fa-bolt", label: "Power Backup" },
+        ],
+        image: "assets/images/Projects/Shreeji_Skyrise/Shreeji_Skyrise.webp",
+      },
+      {
+        id: 13,
+        title: "Triveni Heights",
+        location: "Kandivali West",
+        location_area: "Kandivali",
+        type: "Residential",
+        category: "New Launch",
+        for: "Buy",
+        developer: "Jet Build Developers",
+        budget: "1.61Cr+",
+        price_raw: 16100000,
+        price_display: "₹1.61 Cr+",
+        price_sub: "2 BHK onwards",
+        phone: "9820013131",
+        specs: { config: "2 BHK", area: "675 – 686 sq.ft." },
+        possession: "On Request",
+        rera: "On Request",
+        description: "Triveni Heights (by Jet Build Developers) is a mid-rise residential project in Charkop, Kandivali West. 22-storey tower offering affordable 2 BHK apartments with road views. Well-connected to New Link Road and Kandivali Railway Station. Features gymnasium, kids' play area, jogging track, 24x7 security, and indoor games.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "24/7 Security" },
+          { icon: "fa-dumbbell", label: "Gymnasium" },
+          { icon: "fa-child", label: "Kids Play Area" },
+          { icon: "fa-running", label: "Jogging Track" },
+          { icon: "fa-gamepad", label: "Indoor Games" },
+          { icon: "fa-bolt", label: "Power Backup" },
+        ],
+        image: "assets/images/Projects/Triveni_heights/Triveni heights.jpg",
+      },
+      {
+        id: 14,
+        title: "Namo East Avenue",
+        location: "Malad East",
+        location_area: "Malad",
+        type: "Residential",
+        category: "Under Construction",
+        for: "Buy",
+        developer: "Namo Realty",
+        budget: "1.04Cr+",
+        price_raw: 10400000,
+        price_display: "₹1.04 Cr+",
+        price_sub: "1 BHK onwards",
+        phone: "9820014141",
+        specs: { config: "1, 2 & 3 BHK", area: "414 – 1030 sq.ft." },
+        possession: "Dec 2024",
+        rera: "P51800046215",
+        description: "Namo East Avenue is a compact residential tower by Namo Realty in Malad East, on Nivetia Road. Offers 1, 2 & 3 BHK homes with carpet areas from 414 to 1030 sq.ft. and 23 thoughtfully designed units. Well connected to Western Express Highway and Swami Vivekanand Road. Ideal first-home or investment opportunity.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "24/7 Security" },
+          { icon: "fa-dumbbell", label: "Gymnasium" },
+          { icon: "fa-child", label: "Kids Play Area" },
+          { icon: "fa-running", label: "Jogging Track" },
+          { icon: "fa-spa", label: "Yoga Area" },
+          { icon: "fa-bolt", label: "Power Backup" },
+        ],
+        image: "assets/images/Projects/Namo_east_avenue/Namo_east_avenue.avif",
+      },
+      {
+        id: 15,
+        title: "Ajmera Arham",
+        location: "Kandivali West",
+        location_area: "Kandivali",
+        type: "Residential",
+        category: "Under Construction",
+        for: "Buy",
+        developer: "Ajmera Group",
+        budget: "2C",
+        price_raw: 25500000,
+        price_display: "₹2.55 Cr+",
+        price_sub: "2 BHK onwards",
+        phone: "9820015151",
+        specs: { config: "2, 3 & 4 BHK", area: "735 – 1055 sq.ft." },
+        possession: "Dec 2026",
+        rera: "P51800030227",
+        description: "Ajmera Arham is a curated collection of 2, 3 & 4 BHK Skydeck Residences in Adarsh Nagar Annexe, Malad West. 34-storey single tower with sky deck, business lounge, conference room, Jain Upashray, spa, steam room, and yoga zone. 300 m from SV Road, 1.3 km from Malad Station. By the trusted 55-year legacy Ajmera Group.",
+        amenities: [
+          { icon: "fa-shield-halved", label: "24/7 Security" },
+          { icon: "fa-dumbbell", label: "Hi-Tech Gym" },
+          { icon: "fa-spa", label: "Spa & Steam" },
+          { icon: "fa-cloud", label: "Sky Deck" },
+          { icon: "fa-briefcase", label: "Business Lounge" },
+          { icon: "fa-spa", label: "Yoga Zone" },
+          { icon: "fa-child", label: "Kids Play Area" },
+          { icon: "fa-bolt", label: "Power Backup" },
+        ],
+        image: "assets/images/Projects/Ajmera_Arham/Ajmera_Arham.webp",
+      },
+    ];
+
+
+    // ══════════════════════════════════════════════
+    //  FILTER CONFIG
+    // ══════════════════════════════════════════════
+    const FILTER_CONFIG = {
+      "for": { field: "for", values: ["Buy", "Sell", "Rent"], labels: {} },
+      type: { field: "type", values: ["Residential", "Commercial"], labels: {} },
+      category: { field: "category", values: ["New Launch", "Under Construction", "Ready / Partial"], labels: {} },
+      location: { field: "location_area", values: ["Andheri", "Borivali", "Malad", "Dahisar", "Kandivali"], labels: {} },
+      developer: {
+        field: "developer", values: [
+          "Kalpataru Group",
+          "Shreeji Sharan Group",
+          "Paresh Asher",
+          "Lodha Group",
+          "H Rishabraj Realty",
+          "Oberoi Realty",
+          "Chandak Group",
+          "CCI Projects",
+          "Godrej Properties",
+          "Dimples Group",
+          "Ashray Group",
+          "Jet Build Developers",
+          "Namo Realty",
+          "Ajmera Group"
+        ], labels: { Oberoi: "Oberoi Realty", Prestige: "Prestige Group", Godrej: "Godrej Properties" }
+      },
+      budget: { field: "budget", values: ["50L-1Cr", "1Cr-2Cr", "2Cr-3Cr", "3Cr+"], labels: { "50L-1Cr": "₹50L – ₹1Cr", "1Cr-2Cr": "₹1Cr – ₹2Cr", "2Cr-3Cr": "₹2Cr – ₹3Cr", "3Cr+": "₹3Cr & Above" } }
+    };
+
+    const activeFilters = {};
+    const wishlist = new Set();
+
+    function labelFor(group, val) {
+      return (FILTER_CONFIG[group]?.labels && FILTER_CONFIG[group].labels[val]) || val;
+    }
+    function devLabel(dev) {
+      const m = { Oberoi: "Oberoi Realty", Prestige: "Prestige Group", Godrej: "Godrej Properties", Kalpataru: "Kalpataru" };
+      return m[dev] || dev;
+    }
+    function countMatching(group, val) {
+      const field = FILTER_CONFIG[group].field;
+      return PROPERTIES.filter(p => {
+        let match;
+        if (group === "budget") {
+          if (val === "50L-1Cr") match = p.price_raw >= 5000000 && p.price_raw <= 10000000;
+          else if (val === "1Cr-2Cr") match = p.price_raw > 10000000 && p.price_raw <= 20000000;
+          else if (val === "2Cr-3Cr") match = p.price_raw > 20000000 && p.price_raw <= 30000000;
+          else if (val === "3Cr+") match = p.price_raw > 30000000;
+          else match = false;
+        } else {
+          match = p[field] === val;
+        }
+        if (!match) return false;
+        return Object.entries(activeFilters).every(([g, vals]) => {
+          if (g === group || vals.size === 0) return true;
+          return vals.has(p[FILTER_CONFIG[g].field]);
+        });
+      }).length;
+    }
+
+    // ── FILTER UI ──
+    function buildFilterUI() {
+      const pillIcons = { Buy: 'fa-key', Sell: 'fa-tag', Rent: 'fa-handshake' };
+      const pillsEl = document.getElementById('for-pills');
+      pillsEl.innerHTML = '';
+      FILTER_CONFIG["for"].values.forEach(val => {
+        const el = document.createElement('div');
+        el.className = 'pill' + (activeFilters["for"]?.has(val) ? ' checked' : '');
+        el.innerHTML = `<i class="fa-solid ${pillIcons[val]} fa-xs"></i> ${val}`;
+        el.addEventListener('click', () => toggleFilter("for", val, el));
+        pillsEl.appendChild(el);
+      });
+
+      const groupIcons = { type: { Residential: 'fa-house', Commercial: 'fa-building' }, category: { New: 'fa-star', Old: 'fa-clock-rotate-left' }, location: {}, developer: {}, budget: {} };
+      ['type', 'category', 'location', 'developer', 'budget'].forEach(group => {
+        const el = document.getElementById(group + '-checks');
+        el.innerHTML = '';
+        FILTER_CONFIG[group].values.forEach(val => {
+          const checked = activeFilters[group]?.has(val) || false;
+          const cnt = countMatching(group, val);
+          const icon = groupIcons[group]?.[val] || (group === 'location' ? 'fa-location-dot' : group === 'developer' ? 'fa-hard-hat' : 'fa-indian-rupee-sign');
+          const row = document.createElement('div');
+          row.className = 'check-item' + (checked ? ' checked' : '');
+          row.innerHTML = `<span class="custom-check"></span><i class="fa-solid ${icon}" style="color:var(--text-muted);font-size:.68rem;width:12px"></i>${labelFor(group, val)}<span class="cnt">${cnt}</span>`;
+          row.addEventListener('click', () => toggleFilter(group, val, row));
+          el.appendChild(row);
+        });
+      });
+    }
+
+    function toggleFilter(group, value, el) {
+      if (!activeFilters[group]) activeFilters[group] = new Set();
+      const on = activeFilters[group].has(value);
+      on ? activeFilters[group].delete(value) : activeFilters[group].add(value);
+      if (activeFilters[group].size === 0) delete activeFilters[group];
+      el.classList.toggle('checked', !on);
+      renderProperties(); renderActiveTags(); buildFilterUI();
+    }
+    function removeFilter(group, value) {
+      activeFilters[group]?.delete(value);
+      if (!activeFilters[group]?.size) delete activeFilters[group];
+      renderProperties(); renderActiveTags(); buildFilterUI();
+    }
+    window.removeFilter = removeFilter;
+
+    document.getElementById('clear-all-btn').addEventListener('click', () => {
+      Object.keys(activeFilters).forEach(k => delete activeFilters[k]);
+      renderProperties(); renderActiveTags(); buildFilterUI();
+    });
+
+    function renderActiveTags() {
+      const el = document.getElementById('active-filters');
+      el.innerHTML = '';
+      const hasFilters = Object.keys(activeFilters).some(k => activeFilters[k].size > 0);
+      if (!hasFilters) return;
+      Object.entries(activeFilters).forEach(([group, vals]) => {
+        vals.forEach(val => {
+          const tag = document.createElement('span');
+          tag.className = 'active-tag';
+          tag.innerHTML = `${labelFor(group, val)} <button onclick="removeFilter('${group}','${val}')">×</button>`;
+          el.appendChild(tag);
+        });
+      });
+      const clearAll = document.createElement('button');
+      clearAll.className = 'clear-all-tag';
+      clearAll.innerHTML = '<i class="fa-solid fa-xmark fa-xs"></i> Clear All';
+      clearAll.addEventListener('click', () => {
+        Object.keys(activeFilters).forEach(k => delete activeFilters[k]);
+        renderProperties(); renderActiveTags(); buildFilterUI();
+      });
+      el.appendChild(clearAll);
+    }
+
+    // ── RENDER CARDS ──
+    // function getFiltered() {
+    //   let list = PROPERTIES.filter(p =>
+    //     Object.entries(activeFilters).every(([group, vals]) =>
+    //       vals.size === 0 || vals.has(p[FILTER_CONFIG[group].field])
+    //     )
+    //   );
+    //   const s = document.getElementById('sort-select').value;
+    //   if (s === 'price-asc') list.sort((a, b) => a.price_raw - b.price_raw);
+    //   if (s === 'price-desc') list.sort((a, b) => b.price_raw - a.price_raw);
+    //   if (s === 'area-desc') list.sort((a, b) => parseInt(b.specs.area) - parseInt(a.specs.area));
+    //   if (s === 'newest') list.sort(a => a.category === 'New' ? -1 : 1);
+    //   return list;
+    // }
+    function getFiltered() {
+      let list = PROPERTIES.filter(p =>
+        Object.entries(activeFilters).every(([group, vals]) => {
+
+          // ✅ if no filter selected → allow
+          if (vals.size === 0) return true;
+
+          // 🔥 👉 ADD THIS BLOCK (BUDGET FIX)
+          if (group === "budget") {
+            return [...vals].some(b => {
+              if (b === "50L-1Cr") return p.price_raw >= 5000000 && p.price_raw <= 10000000;
+              if (b === "1Cr-2Cr") return p.price_raw > 10000000 && p.price_raw <= 20000000;
+              if (b === "2Cr-3Cr") return p.price_raw > 20000000 && p.price_raw <= 30000000;
+              if (b === "3Cr+") return p.price_raw > 30000000;
+            });
+          }
+
+          // ✅ existing logic (keep this)
+          return vals.has(p[FILTER_CONFIG[group].field]);
+        })
+      );
+
+      const s = document.getElementById('sort-select').value;
+      if (s === 'price-asc') list.sort((a, b) => a.price_raw - b.price_raw);
+      if (s === 'price-desc') list.sort((a, b) => b.price_raw - a.price_raw);
+      if (s === 'area-desc') list.sort((a, b) => parseInt(b.specs.area) - parseInt(a.specs.area));
+      if (s === 'newest') list.sort(a => a.category === 'New' ? -1 : 1);
+
+      return list;
+    }
+    function makeCard(p) {
+      const purposeMap = { Buy: 'b-buy', Rent: 'b-rent', Sell: 'b-sell' };
+      const purposeIcon = { Buy: 'fa-key', Rent: 'fa-handshake', Sell: 'fa-tag' };
+      const isRes = p.type === 'Residential';
+      const newBadge = p.category === 'New' ? `<span class="badge b-new" style="right:11px;top:11px;left:auto"><i class="fa-solid fa-star fa-xs"></i> New</span>` : '';
+      const div = document.createElement('div');
+      div.className = 'property-card';
+      div.innerHTML = `
+    <div class="card-img">
+      <img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=600&q=80'">
+      <span class="badge bl ${purposeMap[p.for] || 'b-buy'}"><i class="fa-solid ${purposeIcon[p.for] || 'fa-key'} fa-xs"></i> ${p.for}</span>
+      <span class="badge bl2 ${isRes ? 'b-res' : 'b-comm'}"><i class="fa-solid ${isRes ? 'fa-house' : 'fa-building'} fa-xs"></i> ${p.type}</span>
+      ${newBadge}
+      <div class="card-wish${wishlist.has(p.id) ? ' wishlisted' : ''}" data-id="${p.id}">
+        <i class="fa-${wishlist.has(p.id) ? 'solid' : 'regular'} fa-heart"></i>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div>
+          <div class="card-title">${p.title}</div>
+          <div class="card-loc"><i class="fa-solid fa-location-dot fa-xs"></i> ${p.location}</div>
+        </div>
+        <div class="card-price">
+          <div class="amount">${p.price_display}</div>
+          <div class="sub">${p.price_sub}</div>
+        </div>
+      </div>
+      <div class="card-specs">
+        <span class="spec-item"><i class="fa-solid fa-bed"></i> ${p.specs.config}</span>
+        <span class="spec-item"><i class="fa-solid fa-ruler-combined"></i> ${p.specs.area}</span>
+      </div>
+      <div class="card-dev"><i class="fa-solid fa-circle-dot"></i> ${devLabel(p.developer)}</div>
+      <div class="card-footer">
+        <button class="btn-view" data-id="${p.id}"><i class="fa-solid fa-eye fa-xs"></i> View Details</button>
+        <button class="btn-call" data-phone="${p.phone}"><i class="fa-solid fa-phone fa-xs"></i> Call</button>
+      </div>
+    </div>`;
+
+      // Wishlist
+      div.querySelector('.card-wish').addEventListener('click', e => {
+        e.stopPropagation();
+        const btn = e.currentTarget;
+        if (wishlist.has(p.id)) { wishlist.delete(p.id); btn.classList.remove('wishlisted'); btn.innerHTML = '<i class="fa-regular fa-heart"></i>'; }
+        else { wishlist.add(p.id); btn.classList.add('wishlisted'); btn.innerHTML = '<i class="fa-solid fa-heart"></i>'; }
+        gsap.fromTo(btn, { scale: 0.55 }, { scale: 1, duration: .35, ease: 'back.out(2)' });
+      });
+      div.querySelector('.btn-view').addEventListener('click', e => { e.stopPropagation(); openPropertyModal(p.id); });
+      div.querySelector('.btn-call').addEventListener('click', e => { e.stopPropagation(); window.location.href = `tel:+91${e.currentTarget.dataset.phone}`; });
+      return div;
+    }
+
+    function renderProperties() {
+      const list = getFiltered();
+      const container = document.getElementById('property-list');
+      container.querySelectorAll('.property-card').forEach(c => c.remove());
+      const noRes = document.getElementById('no-results');
+      noRes.classList.toggle('show', list.length === 0);
+      list.forEach((p, i) => {
+        const card = makeCard(p);
+        container.appendChild(card);
+        gsap.fromTo(card, { opacity: 0, y: 22, scale: .97 }, { opacity: 1, y: 0, scale: 1, duration: .42, ease: 'power2.out', delay: i * .04 });
+      });
+      document.getElementById('results-num').textContent = list.length;
+      document.getElementById('showing-count').textContent = list.length;
+    }
+
+    document.getElementById('sort-select').addEventListener('change', renderProperties);
+    document.getElementById('grid-btn').addEventListener('click', function () {
+      document.getElementById('property-list').classList.remove('list-view');
+      this.classList.add('active'); document.getElementById('list-btn').classList.remove('active');
+    });
+    document.getElementById('list-btn').addEventListener('click', function () {
+      document.getElementById('property-list').classList.add('list-view');
+      this.classList.add('active'); document.getElementById('grid-btn').classList.remove('active');
+    });
+
+    buildFilterUI();
+    renderProperties();
+
+    // ══════════════════════════════════════════════
+    //  LENIS + GSAP
+    // ══════════════════════════════════════════════
+    const lenis = new Lenis({
+      duration: 1.25,
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smooth: true,
+      smoothTouch: false,
+      prevent: node => node.id === 'filter-sidebar-inner' || node.closest('.filter-sidebar') !== null
+    });
+    window._lenisInstance = lenis;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    lenis.on('scroll', ScrollTrigger.update);
+
+    // Allow filter sidebar to scroll independently — prevent Lenis from hijacking it
+    const filterSidebar = document.querySelector('.filter-sidebar');
+    filterSidebar.addEventListener('wheel', e => { e.stopPropagation(); }, { passive: true });
+
+    // Cursor
+    const cur = document.getElementById('cursor'), ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function tick() { rx += (mx - rx) * .17; ry += (my - ry) * .17; if (cur) { cur.style.left = mx + 'px'; cur.style.top = my + 'px'; } if (ring) { ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; } requestAnimationFrame(tick); })();
+
+    // Hamburger
+    const hbg = document.getElementById('hamburger'), mNav = document.getElementById('mobile-nav');
+    hbg.addEventListener('click', () => { hbg.classList.toggle('open'); mNav.classList.toggle('open'); });
+    mNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hbg.classList.remove('open'); mNav.classList.remove('open'); }));
+
+    // Navbar scroll
+    ScrollTrigger.create({ start: 'top -80', onEnter: () => navbar.classList.add('scrolled'), onLeaveBack: () => navbar.classList.remove('scrolled') });
+
+    // Hero entrance
+    gsap.timeline({ delay: .1 })
+      .from('.page-hero-eyebrow', { opacity: 0, y: 20, duration: .7, ease: 'power3.out' })
+      .from('#ph1', { opacity: 0, y: 40, duration: .9, ease: 'expo.out' }, '-=.35')
+      .from('#ph2', { opacity: 0, y: 16, duration: .6, ease: 'power2.out' }, '-=.5')
+      .from('#hero-count-wrap', { opacity: 0, y: 20, duration: .6, ease: 'power2.out' }, '-=.4');
+
+    // Sidebar stagger
+    gsap.utils.toArray('.filter-group').forEach((g, i) => {
+      gsap.from(g, { opacity: 0, x: -18, duration: .55, ease: 'power2.out', delay: .3 + i * .07 });
+    });
+
+    // Inquiry modal
+    const overlay = document.getElementById('inquiry-overlay'), modal = document.getElementById('inquiry-modal');
+    function openInq() { overlay.style.pointerEvents = 'all'; overlay.classList.add('open'); document.body.style.overflow = 'hidden'; lenis.stop(); gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.out' }); gsap.fromTo(modal, { y: 36, scale: .95, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .45, ease: 'expo.out' }); }
+    function closeInq() { gsap.to(modal, { y: 24, scale: .96, opacity: 0, duration: .25, ease: 'power2.in' }); gsap.to(overlay, { opacity: 0, duration: .3, ease: 'power2.in', onComplete: () => { overlay.classList.remove('open'); overlay.style.pointerEvents = 'none'; document.body.style.overflow = ''; lenis.start(); } }); }
+    ['open-inquiry', 'open-inquiry-mob'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('click', e => { e.preventDefault(); openInq(); }); });
+    document.getElementById('close-inquiry').addEventListener('click', closeInq);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeInq(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeInq(); });
+  </script>
+
+  <!-- Property Modal loaded from separate JS file -->
+  <script src="js/property-modal.js"></script>
+
+</body>
+
+</html>
